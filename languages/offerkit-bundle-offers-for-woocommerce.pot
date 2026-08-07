@@ -1,0 +1,1470 @@
+# Copyright (C) 2026 OfferKit - Product Bundle Offers for WooCommerce
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: OfferKit - Product Bundle Offers for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wpvoid.com/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-03T23:39:36.953Z\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: OfferKit generate-pot.mjs\n"
+"X-Domain: offerkit-bundle-offers-for-woocommerce\n"
+
+#: src/Freemius/Upgrade_Page.php:100
+#: src/Freemius/Upgrade_Page.php:105
+#: src/Freemius/Upgrade_Page.php:75
+#: src/Freemius/Upgrade_Page.php:80
+#: src/Freemius/Upgrade_Page.php:85
+#: src/Freemius/Upgrade_Page.php:90
+#: src/Freemius/Upgrade_Page.php:95
+msgid "—"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:563
+msgid "\"%s\" cannot be ordered right now because one of its items is unavailable. Remove the bundle to continue checking out."
+msgstr ""
+
+#: templates/bundle/summary.php:53
+msgid "%d item included"
+msgstr ""
+
+#: templates/bundle/offers-stack.php:65
+msgid "%d offer available"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:198
+msgid "%s (implementation unavailable)"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:760
+msgid "%s in the last 30 days"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:566
+msgid "A bundle in your cart cannot be ordered right now because one of its items is unavailable. Remove it to continue checking out."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:131
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:298
+msgid "A valid offer ID is required."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:510
+#: src/REST/Bundle_Controller.php:151
+#: src/REST/Bundle_Controller.php:87
+#: src/REST/Price_Preview_Controller.php:145
+msgid "A valid product ID is required."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:510
+msgid "Above the Add to cart button"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:578
+msgid "Accent colour"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:638
+msgid "Accent text colour"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:696
+msgid "Add at least one bundle item before the kit can be purchased. Settings were saved."
+msgstr ""
+
+#: templates/bundle/summary.php:33
+msgid "Add Bundle to Cart"
+msgstr ""
+
+#: src/Core/Assets.php:315
+msgid "Add to bundle"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:783
+#: src/Admin/Analytics/Free_Analytics.php:947
+msgid "Add to carts"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:384
+msgid "After add to cart"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:486
+msgid "Allocated discount"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:485
+msgid "Allocated line total"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:353
+msgid "Allow duplicate products"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:442
+msgid "Also use WooCommerce stock on this kit product (optional)."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:660
+msgid "An offer name is required to publish."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:800
+msgid "An unavailable offer was removed from your cart."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:84
+msgid "Analytics dashboard"
+msgstr ""
+
+#: src/Core/Assets.php:410
+msgid "Apply changes"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:357
+msgid "Attach a free gift when customers buy a product."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:483
+msgid "Automatic placement"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:383
+msgid "Before add to cart"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:512
+msgid "Below the product summary"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:308
+msgid "Blocks saving if fewer than this many items are configured below."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:323
+msgid "Blocks saving if more than this many items are configured below."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:345
+msgid "Blocks saving if the items' combined price is above this amount."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:334
+msgid "Blocks saving if the items' combined price is below this amount."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:608
+msgid "Border colour"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:239
+#: src/Bundles/Orders/Order_Service.php:489
+#: src/Bundles/Types/Fixed/Fixed_Bundle_Type.php:77
+#: src/Core/Free_Service_Provider.php:334
+msgid "Bundle"
+msgstr ""
+
+#: src/Storefront/Renderer.php:490
+msgid "Bundle & save"
+msgstr ""
+
+#: templates/bundle/form.php:39
+msgid "Bundle & Save"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1040
+msgid "Bundle cart validation failed."
+msgstr ""
+
+#: templates/email/bundle-items.php:72
+msgid "Bundle component"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:555
+msgid "Bundle configuration failed validation."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:488
+#: src/Bundles/Orders/Order_Service.php:90
+msgid "Bundle contents"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:479
+msgid "Bundle instance"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:450
+#: src/Core/Assets.php:311
+msgid "Bundle items"
+msgstr ""
+
+#: src/Core/Assets.php:324
+msgid "Bundle items saved."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:130
+msgid "Bundle line role: parent or child."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:774
+msgid "Bundle orders"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:481
+msgid "Bundle parent key"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:142
+msgid "Bundle parent product ID."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1056
+msgid "Bundle pricing produced a negative line total."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:482
+msgid "Bundle product ID"
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:102
+msgid "Bundle product ID."
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:112
+msgid "Bundle quantity."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:480
+msgid "Bundle role"
+msgstr ""
+
+#: templates/bundle/summary.php:45
+msgid "Bundle total"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:207
+msgid "Bundle type"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:371
+msgid "Cards"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:160
+msgid "Cart display mode for child visibility."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:136
+msgid "Cart key of the parent line (children only)."
+msgstr ""
+
+#: src/Storefront/Renderer.php:452
+#: templates/bundle/offers-stack.php:30
+msgid "Choose how you want to buy"
+msgstr ""
+
+#: src/REST/Product_Search_Controller.php:67
+msgid "Comma-separated product IDs to omit from results (e.g. the offer being edited)."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:89
+msgid "Complementary product offers"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:349
+msgid "Complementary Product Offers"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:308
+#: src/Bundles/Orders/Order_Service.php:490
+msgid "Component"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:483
+msgid "Component ID"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:227
+msgid "Component sum"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:148
+msgid "Configuration component ID for child lines."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:484
+msgid "Configuration hash"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:94
+msgid "Configuration imported successfully."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:479
+msgid "Control where offers appear on product pages. Colours and button styles are set per offer in the create/edit wizard."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:653
+msgid "Corner radius (px)"
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:928
+msgid "Could not create the kit product."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:368
+msgid "Could not delete the offer. Please try again."
+msgstr ""
+
+#: src/Core/Assets.php:322
+msgid "Could not load bundle configuration."
+msgstr ""
+
+#: src/Core/Assets.php:406
+msgid "Could not load offers."
+msgstr ""
+
+#: src/Core/Assets.php:323
+msgid "Could not save bundle items."
+msgstr ""
+
+#: src/Core/Assets.php:419
+msgid "Could not save the offer."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:744
+msgid "Create an offer"
+msgstr ""
+
+#: src/Core/Assets.php:408
+msgid "Create offer"
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:198
+msgid "Create your first bundle"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:741
+msgid "Create your first offer to start tracking orders, revenue, and add-to-carts right here."
+msgstr ""
+
+#: src/Core/Assets.php:413
+msgid "Create your first product bundle."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:109
+msgid "CSV bulk import / export"
+msgstr ""
+
+#: src/Core/Assets.php:327
+msgid "Customer can adjust qty"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:861
+msgid "Daily bundle revenue for the last 7 days"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:668
+msgid "Data"
+msgstr ""
+
+#: templates/bundle/item.php:263
+msgid "Decrease quantity"
+msgstr ""
+
+#: src/Core/Assets.php:328
+msgid "Default"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:503
+msgid "Default widget placement"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:686
+msgid "Delete OfferKit data on uninstall"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:682
+msgid "Deleted bundle (#%d)"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:101
+msgid "Diagnostics"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:182
+#: src/Admin/Diagnostics/Diagnostics_Page.php:190
+msgid "Disabled"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:184
+msgid "Discount amount for this bundle line."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:253
+msgid "Discount type"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:268
+msgid "Discount value"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:178
+msgid "Discounted line total for this bundle line."
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:204
+msgid "Dismiss"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:362
+msgid "Display"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:487
+msgid "Display mode"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:363
+msgid "Dynamic Campaign"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:104
+msgid "Dynamic campaigns & conditions"
+msgstr ""
+
+#: src/Core/Assets.php:409
+msgid "Edit offer"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:189
+msgid "Enable OfferKit"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:181
+#: src/Admin/Diagnostics/Diagnostics_Page.php:189
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:283
+msgid "Excluding tax"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:88
+msgid "Export a product OfferKit configuration as JSON, or import a JSON file onto an OfferKit Bundle product."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:111
+msgid "Export JSON"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:92
+msgid "Export started."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:187
+msgid "Feature"
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:248
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:267
+msgid "Finish configuring this offer before making it live."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:715
+#: src/Admin/Product_Data/Product_Data_Panel.php:733
+#: src/Admin/Product_Data/Product_Data_Panel.php:897
+msgid "Fixed"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:257
+msgid "Fixed amount"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:230
+msgid "Fixed discount"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:228
+#: src/Admin/Product_Data/Product_Data_Panel.php:242
+msgid "Fixed price"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:188
+msgid "Free"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:45
+msgid "Freemius privacy policy:"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:46
+msgid "Freemius terms:"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:94
+msgid "Gift with purchase"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:356
+msgid "Gift with Purchase"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:59
+msgid "Guided offer wizard + live preview"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:593
+msgid "Header background"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:548
+msgid "Header text"
+msgstr ""
+
+#: templates/bundle/form.php:138
+msgid "Hide items"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:234
+msgid "How the kit price is calculated. Component sum adds up item prices; the others apply a price or discount on top."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:144
+msgid "HPOS"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:45
+msgid "https://freemius.com/privacy/"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:46
+msgid "https://freemius.com/terms/"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:96
+msgid "Import failed. Check the JSON file and product type."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:135
+msgid "Import JSON"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:44
+msgid "In OfferKit Pro, an administrator may explicitly configure and enable a purchase webhook to an HTTPS endpoint they control. When enabled, the webhook receives an event name, bundle product ID, WooCommerce order ID, purchase quantity, revenue, and discount amount. No webhook is contacted by default."
+msgstr ""
+
+#: src/Storefront/Renderer.php:792
+msgid "In stock"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:511
+msgid "In the product summary (after price)"
+msgstr ""
+
+#: templates/bundle/item.php:126
+msgid "Include %s"
+msgstr ""
+
+#: templates/email/bundle-items.php:56
+msgid "Includes:"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:282
+msgid "Including tax"
+msgstr ""
+
+#: templates/bundle/item.php:285
+msgid "Increase quantity"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:281
+msgid "Inherit"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:286
+msgid "Inherit uses your shop-wide tax setting. Including/Excluding tax overrides it for this kit\\"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:494
+msgid "Inject offers into product pages automatically"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1048
+msgid "Insufficient stock for this bundle."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:989
+msgid "Invalid bundle configuration."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:98
+msgid "Invalid request."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:118
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:287
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:390
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:620
+#: src/Admin/Product_Data/Product_Data_Panel.php:491
+#: src/Admin/Settings/Settings_Page.php:129
+msgid "Invalid security token. Reload the page and try again."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:425
+msgid "Inventory"
+msgstr ""
+
+#: src/Core/Assets.php:313
+msgid "Item builder loading…"
+msgstr ""
+
+#: src/Core/Assets.php:331
+msgid "Item discount"
+msgstr ""
+
+#: templates/bundle/item.php:220
+msgid "Item price"
+msgstr ""
+
+#: src/Core/Assets.php:312
+msgid "Items save with the product, or use Save items below."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:131
+msgid "JSON file"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:86
+msgid "JSON import / export"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:110
+msgid "JSON only"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:955
+msgid "Last 30 days — add to carts"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:951
+msgid "Last 30 days — orders"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:959
+msgid "Last 30 days — revenue"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:369
+msgid "Layout"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:689
+msgid "Leave this off to keep bundle configurations: uninstalling changes bundle products to drafts so you can review and republish them after reinstalling. When enabled, uninstalling permanently deletes all OfferKit settings, analytics, and bundle configurations, and moves the bundle product shells to Trash. This cannot be undone."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:204
+msgid "Licensing and checkout are handled by Freemius. The WordPress.org package does not include Pro implementation code."
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:43
+msgid "Licensing, billing, upgrade checkout, premium updates, and optional usage opt-in are provided by Freemius, an external service. When you opt in or purchase Pro, Freemius may process account and licence information according to their terms and privacy policy."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:751
+msgid "Lifetime bundle revenue"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:929
+msgid "Lightweight local counters for bundle orders. Advanced analytics are available in OfferKit Pro."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:372
+msgid "List"
+msgstr ""
+
+#: src/Core/Assets.php:337
+#: src/Core/Assets.php:405
+msgid "Loading…"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:441
+msgid "Manage bundle-level stock"
+msgstr ""
+
+#: src/Core/Assets.php:330
+msgid "Max"
+msgstr ""
+
+#: src/REST/Product_Search_Controller.php:53
+msgid "Max results."
+msgstr ""
+
+#: templates/bundle/summary.php:103
+msgid "Maximum available: %d"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:316
+msgid "Maximum items"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:342
+msgid "Maximum subtotal"
+msgstr ""
+
+#: src/Core/Assets.php:329
+msgid "Min"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:301
+msgid "Minimum items"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:331
+msgid "Minimum subtotal"
+msgstr ""
+
+#: src/Core/Assets.php:319
+msgid "Move down"
+msgstr ""
+
+#: src/Core/Assets.php:318
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:541
+msgid "Multi-offer collapsible"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:526
+msgid "Multiple offers on one product"
+msgstr ""
+
+#: src/Core/Assets.php:320
+msgid "No bundle items yet. Search for a product to add."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:967
+msgid "No bundle sales recorded yet."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:738
+msgid "No bundle sales yet"
+msgstr ""
+
+#: src/Core/Assets.php:412
+msgid "No offers yet"
+msgstr ""
+
+#: src/Core/Assets.php:339
+msgid "No products found."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:255
+msgid "None"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:159
+msgid "Not detected"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:168
+msgid "Not supported"
+msgstr ""
+
+#: templates/bundle/offers-stack.php:82
+msgid "Offer %d"
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:1035
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:957
+msgid "Offer configuration failed validation."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:358
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:445
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:454
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:463
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:510
+#: src/Core/Assets.php:407
+msgid "Offer not found."
+msgstr ""
+
+#: src/Core/Assets.php:416
+msgid "Offer published successfully."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:99
+msgid "Offer scheduling"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:335
+msgid "Offer several products together with one clear discount."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:131
+#: src/Admin/Product_Data/Product_Data_Panel.php:116
+#: src/Privacy/Privacy_Policy.php:41
+#: src/Privacy/Privacy_Policy.php:59
+#: src/Privacy/Privacy_Policy.php:74
+msgid "OfferKit"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:226
+msgid "OfferKit — Bundle sales"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:927
+msgid "OfferKit Analytics"
+msgstr ""
+
+#: src/Core/Requirements.php:112
+msgid "OfferKit requires WooCommerce to be active. <a href=\"%s\">Activate WooCommerce</a>."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:473
+msgid "OfferKit Settings"
+msgstr ""
+
+#: src/Privacy/Privacy_Policy.php:42
+msgid "OfferKit stores bundle product configuration in WordPress product meta and order line meta for purchased kits. Bundle sales counters are stored as site options. OfferKit does not send product, cart, order, or customer data to servers controlled by WPVOID."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:99
+msgid "OfferKit Tools"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:812
+msgid "OfferKit:"
+msgstr ""
+
+#: src/Bundles/Refunds/Refund_Service.php:143
+msgid "OfferKit: this refund returned no money. Bundle components are recorded at 0.00 because the bundle line carries the full amount — refund against the bundle line itself to return funds to the customer. Stock was still adjusted."
+msgstr ""
+
+#: src/Storefront/Renderer.php:787
+msgid "On backorder"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:845
+msgid "One of the bundles in your cart is no longer available as configured. Please remove it and add it again."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:210
+msgid "Only bundle types registered by installed extensions are available."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:260
+msgid "Only used by the Percentage discount and Fixed discount pricing methods above."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:561
+msgid "Open first offer"
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:201
+msgid "Open settings"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:572
+msgid "Open the first offer by default"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:174
+msgid "Open wizard"
+msgstr ""
+
+#: src/Core/Assets.php:326
+msgid "Optional"
+msgstr ""
+
+#: src/Storefront/Renderer.php:660
+#: templates/bundle/item.php:49
+msgid "Options"
+msgstr ""
+
+#: src/Core/Assets.php:336
+#: src/Storefront/Renderer.php:790
+#: src/Storefront/Renderer.php:830
+#: templates/bundle/item.php:164
+msgid "Out of stock"
+msgstr ""
+
+#: src/Core/Assets.php:417
+msgid "Overview"
+msgstr ""
+
+#: src/REST/Product_Search_Controller.php:60
+msgid "Page of results (1-based)."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:305
+msgid "Parent"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:802
+msgid "Peak %s"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:231
+msgid "Per-item discount"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:256
+msgid "Percentage"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:229
+msgid "Percentage discount"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:271
+msgid "Percentage or fixed amount depending on discount type."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:354
+msgid "Permit the same product/variation more than once in the kit."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:140
+msgid "PHP"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:381
+msgid "Position"
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:190
+msgid "Pre-discount line subtotal for this bundle line."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:173
+msgid "Prefer the Create offer wizard? %s — this panel is an Advanced optional path."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:218
+msgid "Pricing"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:225
+msgid "Pricing method"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:189
+msgid "Pro"
+msgstr ""
+
+#: src/Storefront/Renderer.php:827
+msgid "Product"
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:98
+#: templates/email/bundle-items.php:49
+msgid "Product #%d"
+msgstr ""
+
+#: src/Bundles/Product_Type/Bundle_Product_Type.php:135
+msgid "Product Bundle"
+msgstr ""
+
+#: src/Admin/Menu.php:140
+#: src/Admin/Menu.php:141
+#: src/Admin/Menu.php:160
+msgid "Product Bundles"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:54
+msgid "Product bundles with one clear discount"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:107
+msgid "Product ID"
+msgstr ""
+
+#: src/REST/Bundle_Controller.php:247
+msgid "Product ID."
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:162
+msgid "Product is not an OfferKit bundle."
+msgstr ""
+
+#: src/Core/Assets.php:415
+msgid "Publish"
+msgstr ""
+
+#: templates/bundle/item.php:256
+msgid "Quantity"
+msgstr ""
+
+#: src/Core/Assets.php:317
+msgid "Remove"
+msgstr ""
+
+#: src/Core/Assets.php:325
+msgid "Required"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:790
+msgid "Revenue — last 7 days"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:343
+msgid "Reward shoppers when they buy more of the same product."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:294
+msgid "Rules summary"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:364
+msgid "Run conditional product-page campaigns with targeting rules."
+msgstr ""
+
+#: templates/bundle/item.php:243
+#: templates/bundle/summary.php:66
+msgid "Save %d%%"
+msgstr ""
+
+#: src/Core/Assets.php:414
+msgid "Save draft"
+msgstr ""
+
+#: src/Core/Assets.php:316
+msgid "Save items"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:695
+#: src/Core/Assets.php:421
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:453
+msgid "Search and configure kit components below. Items sync when you save the product, or via Save items in the builder."
+msgstr ""
+
+#: src/Core/Assets.php:314
+msgid "Search by name, SKU, or ID…"
+msgstr ""
+
+#: src/REST/Product_Search_Controller.php:46
+msgid "Search by title, SKU, or product ID."
+msgstr ""
+
+#: src/Core/Assets.php:338
+msgid "Searching…"
+msgstr ""
+
+#: src/Core/Assets.php:335
+msgid "Select variation…"
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:108
+msgid "Selected items (JSON array or list)."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:154
+msgid "Server-derived configuration hash."
+msgstr ""
+
+#: src/Bundles/Product_Type/Bundle_Product_Type.php:96
+msgid "Set by bundle contents"
+msgstr ""
+
+#: src/Admin/Menu.php:105
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:163
+#: src/Core/Assets.php:420
+msgid "Settings saved."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:124
+msgid "Shared bundle instance ID linking parent and children."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:513
+msgid "Shortcode / block only"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:79
+msgid "Shortcodes & block placement"
+msgstr ""
+
+#: templates/bundle/form.php:131
+msgid "Show %d item"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:531
+msgid "Show all matching offers"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:409
+msgid "Show descriptions"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:393
+msgid "Show images"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:534
+msgid "Show only the first matching offer"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:401
+msgid "Show prices"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:417
+msgid "Show savings"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:543
+msgid "Shown when more than one offer appears on the same product page."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:350
+msgid "Sorry, you are not allowed to delete this offer."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:138
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:305
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:787
+#: src/Admin/Product_Data/Product_Data_Panel.php:500
+#: src/REST/Bundle_Controller.php:142
+msgid "Sorry, you are not allowed to edit products."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:145
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:796
+#: src/Admin/Product_Data/Product_Data_Panel.php:519
+#: src/REST/Bundle_Controller.php:162
+msgid "Sorry, you are not allowed to edit this product."
+msgstr ""
+
+#: src/REST/Offers_Controller.php:111
+msgid "Sorry, you are not allowed to list offers."
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:138
+msgid "Sorry, you are not allowed to manage settings."
+msgstr ""
+
+#: src/REST/Product_Search_Controller.php:89
+msgid "Sorry, you are not allowed to search products."
+msgstr ""
+
+#: src/REST/Bundle_Controller.php:102
+msgid "Sorry, you are not allowed to view this bundle."
+msgstr ""
+
+#: src/Storefront/Renderer.php:494
+msgid "Special offer"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:477
+msgid "Storefront placement"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:64
+msgid "Storefront widget, cart & order integrity"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:69
+msgid "Style presets"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:350
+msgid "Suggest companion products on a host product page."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:167
+msgid "Supported"
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:123
+msgid "Target product ID"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:279
+msgid "Tax display"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:623
+msgid "Text colour"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1211
+msgid "The complete offer could not be added. Your cart was left unchanged; please refresh and try again."
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:175
+msgid "The free plugin covers product bundles, the offer wizard, and storefront styling. Pro unlocks volume discounts, analytics, scheduling, shortcodes, and advanced offer types. There is no trial — purchase unlocks Pro when you are ready."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Service.php:198
+msgid "This bundle in your cart is out of date. Please remove it and add it again."
+msgstr ""
+
+#: src/Storefront/Renderer.php:337
+msgid "This bundle is currently unavailable."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1063
+msgid "This bundle is misconfigured and cannot be added to the cart. Please contact the store."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:981
+#: src/REST/Price_Preview_Controller.php:255
+msgid "This bundle is not configured."
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:171
+msgid "This bundle is not publicly available."
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:272
+msgid "This bundle selection is invalid."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1013
+msgid "This bundle selection is invalid. Refresh the page and try again."
+msgstr ""
+
+#: src/Bundles/Orders/Order_Service.php:113
+msgid "This line carries the full bundle amount; the component lines are 0.00. Refund against this line to return money to the customer."
+msgstr ""
+
+#: src/Storefront/Renderer.php:849
+msgid "This offer is unavailable because some products are not in stock."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:996
+msgid "This offer type is not available."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:195
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:258
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:692
+msgid "This offer type is unavailable because its implementation is not installed."
+msgstr ""
+
+#: src/Core/Assets.php:321
+msgid "This product is already in the bundle. Duplicates are disabled."
+msgstr ""
+
+#: src/Core/Assets.php:161
+#: src/REST/Price_Preview_Controller.php:319
+msgid "This selection is not available."
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:179
+msgid "Too many price requests. Please slow down and try again shortly."
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:965
+msgid "Top five bundles"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:935
+msgid "Total bundle orders"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:939
+msgid "Total bundle revenue"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:432
+msgid "Track component stock"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:190
+msgid "Turn OfferKit configuration on for this kit product."
+msgstr ""
+
+#: templates/bundle/summary.php:137
+msgid "Unavailable"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:509
+msgid "Under the Add to cart button"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:671
+msgid "Uninstall"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:943
+msgid "Units sold"
+msgstr ""
+
+#: src/Core/Requirements.php:130
+#: src/Core/Requirements.php:98
+msgid "unknown"
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:193
+msgid "Unknown"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:663
+msgid "Unknown bundle"
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:772
+msgid "Unknown offer kind."
+msgstr ""
+
+#: src/Admin/Offers/Offer_Wizard_Ajax.php:667
+msgid "Untitled offer"
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1225
+msgid "Updated the offer in your cart."
+msgstr ""
+
+#: src/Core/Assets.php:418
+msgid "Upgrade"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:173
+msgid "Upgrade to OfferKit Pro"
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:194
+msgid "Use the Create offer wizard to build your first kit in a few steps."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:245
+msgid "Used when pricing method is Fixed price."
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:433
+msgid "Validate availability using child product inventory."
+msgstr ""
+
+#: src/Core/Assets.php:332
+msgid "Value"
+msgstr ""
+
+#: src/Core/Assets.php:333
+msgid "Variation"
+msgstr ""
+
+#: src/Storefront/Renderer.php:707
+msgid "Variation #%d"
+msgstr ""
+
+#: src/Core/Assets.php:334
+msgid "Variation options"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:814
+msgid "View full analytics"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:180
+msgid "View Pro pricing / checkout"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:74
+msgid "Volume / quantity discounts"
+msgstr ""
+
+#: src/Core/Free_Service_Provider.php:342
+msgid "Volume Discount"
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:192
+msgid "Welcome to OfferKit"
+msgstr ""
+
+#: src/Admin/Settings/Settings_Page.php:497
+msgid "When off, offers only appear via shortcode or block."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:118
+msgid "Whether the cart line belongs to an OfferKit bundle."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:172
+msgid "Whether this line is a bundle child component."
+msgstr ""
+
+#: src/Compatibility/Cart_Checkout_Blocks.php:166
+msgid "Whether this line is the bundle parent shell."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:136
+msgid "WooCommerce"
+msgstr ""
+
+#: src/REST/Price_Preview_Controller.php:153
+msgid "WooCommerce is not available."
+msgstr ""
+
+#: src/Admin/Diagnostics/Diagnostics_Page.php:132
+msgid "WordPress"
+msgstr ""
+
+#: templates/bundle/item.php:111
+msgid "x%d"
+msgstr ""
+
+#: src/Freemius/Upgrade_Page.php:101
+#: src/Freemius/Upgrade_Page.php:106
+#: src/Freemius/Upgrade_Page.php:111
+#: src/Freemius/Upgrade_Page.php:55
+#: src/Freemius/Upgrade_Page.php:56
+#: src/Freemius/Upgrade_Page.php:60
+#: src/Freemius/Upgrade_Page.php:61
+#: src/Freemius/Upgrade_Page.php:65
+#: src/Freemius/Upgrade_Page.php:66
+#: src/Freemius/Upgrade_Page.php:70
+#: src/Freemius/Upgrade_Page.php:71
+#: src/Freemius/Upgrade_Page.php:76
+#: src/Freemius/Upgrade_Page.php:81
+#: src/Freemius/Upgrade_Page.php:86
+#: src/Freemius/Upgrade_Page.php:91
+#: src/Freemius/Upgrade_Page.php:96
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/Analytics/Free_Analytics.php:921
+#: src/Admin/Dashboard/Dashboard_Page.php:26
+#: src/Admin/Diagnostics/Diagnostics_Page.php:93
+#: src/Admin/Settings/Settings_Page.php:466
+#: src/Freemius/Upgrade_Page.php:166
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/Admin/Onboarding/Onboarding.php:219
+msgid "You do not have permission to dismiss this notice."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:199
+msgid "You do not have permission to edit this product."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:150
+msgid "You do not have permission to export bundles."
+msgstr ""
+
+#: src/Admin/Import_Export/Json_Import_Export.php:188
+msgid "You do not have permission to import bundles."
+msgstr ""
+
+#: src/Bundles/Cart/Cart_Hooks.php:1440
+msgid "You save"
+msgstr ""
+
+#: src/Core/Assets.php:411
+msgid "Your offer changes are live."
+msgstr ""
+

@@ -1,0 +1,989 @@
+/* OfferKit storefront — isolated from theme styles */
+
+.woocommerce .offerkit-storefront,
+.single-product .offerkit-storefront,
+.offerkit-storefront {
+	--offerkit-font: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+	--offerkit-accent: #b3416b;
+	--offerkit-accent-soft: #fce4ec;
+	--offerkit-badge-text: #b3416b;
+	--offerkit-card-bg: #fff9e6;
+	--offerkit-card-border: #b3416b;
+	--offerkit-border: #e8d5a8;
+	--offerkit-text: #2d2d2d;
+	--offerkit-button-text: #fff;
+	--offerkit-button-hover: #9a355c;
+	--offerkit-radius: 12px;
+	--offerkit-image-size: 3.25rem;
+	--offerkit-spacing: 0.5rem;
+
+	/* Break out of theme qty/ATC flex/grid rows. */
+	display: block !important;
+	float: none !important;
+	clear: both !important;
+	position: relative !important;
+	flex: 0 0 100% !important;
+	align-self: stretch !important;
+	grid-column: 1 / -1 !important;
+	box-sizing: border-box !important;
+	margin: 1.25rem 0 !important;
+	max-width: 100% !important;
+	width: 100% !important;
+	padding: 0 !important;
+	border: 0 !important;
+
+	/* Never paint a section background — blend into any theme. */
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	font-family: var(--offerkit-font) !important;
+	font-size: 16px !important;
+	font-style: normal !important;
+	font-weight: 400 !important;
+	line-height: 1.45 !important;
+	letter-spacing: normal !important;
+	text-align: left !important;
+	text-transform: none !important;
+	color: var(--offerkit-text) !important;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box !important;
+		font-family: inherit !important;
+	}
+
+	/* WooCommerce price markup often inherits theme serif/display fonts. */
+	.amount,
+	.woocommerce-Price-amount,
+	.woocommerce-Price-currencySymbol,
+	bdi {
+		font-family: inherit !important;
+		font-style: normal !important;
+		font-weight: inherit !important;
+		letter-spacing: normal !important;
+		line-height: inherit !important;
+		color: inherit !important;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p,
+	ul,
+	ol,
+	li,
+	button,
+	input,
+	select,
+	textarea,
+	strong,
+	em,
+	span,
+	a,
+	label {
+		font-family: inherit !important;
+		letter-spacing: normal;
+	}
+}
+
+.offerkit-storefront__heading-wrap {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.55rem !important;
+	margin: 0 0 0.65rem !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+.offerkit-storefront__heading-rule {
+	flex: 1 1 auto !important;
+	height: 1px !important;
+	min-width: 0.5rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: var(--offerkit-border) !important;
+	border: 0 !important;
+	opacity: 0.9;
+}
+
+.offerkit-storefront__heading {
+	margin: 0 !important;
+	padding: 0 !important;
+	flex: 0 0 auto !important;
+	font-size: 0.8125rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.12em !important;
+	text-transform: uppercase !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+	color: var(--offerkit-text) !important;
+	background: transparent !important;
+	border: 0 !important;
+}
+
+.offerkit-items {
+	list-style: none !important;
+	margin: 0 0 0.55rem !important;
+	padding: 0 !important;
+	display: grid !important;
+	grid-template-columns: 1fr !important;
+	gap: var(--offerkit-spacing) !important;
+	background: transparent !important;
+	border: 0 !important;
+}
+
+.offerkit-item {
+	display: flex !important;
+	gap: 0.7rem !important;
+	align-items: flex-start !important;
+	margin: 0 !important;
+	padding: 0.65rem 0.75rem !important;
+	background: var(--offerkit-card-bg) !important;
+	background-color: var(--offerkit-card-bg) !important;
+	border: 1px solid var(--offerkit-border) !important;
+	border-radius: calc(var(--offerkit-radius) * 0.85) !important;
+	box-shadow: none !important;
+	color: var(--offerkit-text) !important;
+	transition: border-color 0.15s ease;
+}
+
+.offerkit-item--oos {
+	opacity: 0.72;
+}
+
+.offerkit-item__stock {
+	display: inline-flex !important;
+	align-items: center !important;
+	margin: 0 0 0 0.35rem !important;
+	padding: 0.12rem 0.45rem !important;
+	border-radius: 999px !important;
+	font-size: 0.68rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em !important;
+	line-height: 1.3 !important;
+	text-transform: uppercase !important;
+	vertical-align: middle !important;
+}
+
+.offerkit-item__stock--outofstock {
+	background: color-mix(in srgb, #ef4444 16%, transparent) !important;
+	color: #ef4444 !important;
+	border: 1px solid color-mix(in srgb, #ef4444 40%, transparent) !important;
+}
+
+.offerkit-item__stock--onbackorder {
+	background: color-mix(in srgb, #f97316 16%, transparent) !important;
+	color: #f97316 !important;
+	border: 1px solid color-mix(in srgb, #f97316 40%, transparent) !important;
+}
+
+.offerkit-storefront--unavailable .offerkit-summary__cta,
+.offerkit-storefront--unavailable .offerkit-summary__cta:disabled {
+	opacity: 0.7 !important;
+	cursor: not-allowed !important;
+}
+
+.offerkit-item__media {
+	flex: 0 0 auto !important;
+	width: var(--offerkit-image-size) !important;
+	max-width: var(--offerkit-image-size) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+
+	img {
+		display: block !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		height: auto !important;
+		aspect-ratio: 1;
+		object-fit: cover !important;
+		border-radius: calc(var(--offerkit-radius) * 0.4) !important;
+		margin: 0 !important;
+		border: 0 !important;
+		box-shadow: none !important;
+	}
+}
+
+.offerkit-item__body {
+	flex: 1 1 auto !important;
+	min-width: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 0.3rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.offerkit-item__header {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	gap: 0.3rem 0.45rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.offerkit-item__qty-badge {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	min-width: 1.55rem !important;
+	padding: 0.1rem 0.4rem !important;
+	border-radius: 999px !important;
+	background: var(--offerkit-badge-bg, var(--offerkit-accent)) !important;
+	color: var(--offerkit-badge-text, #fff) !important;
+	font-size: 0.65rem !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	border: 0 !important;
+	letter-spacing: 0.02em !important;
+}
+
+.offerkit-item__name {
+	font-weight: 600 !important;
+	font-size: 0.875rem !important;
+	line-height: 1.3 !important;
+	color: var(--offerkit-text) !important;
+	margin: 0 !important;
+}
+
+.offerkit-item__link {
+	color: inherit !important;
+	text-decoration: none !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	background: transparent !important;
+
+	&:hover,
+	&:focus {
+		color: var(--offerkit-accent) !important;
+		text-decoration: underline !important;
+		text-underline-offset: 2px !important;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--offerkit-accent) !important;
+		outline-offset: 2px !important;
+	}
+}
+
+.offerkit-item__link--media {
+	display: block !important;
+	line-height: 0 !important;
+	text-decoration: none !important;
+
+	&:hover,
+	&:focus {
+		text-decoration: none !important;
+		opacity: 0.9;
+	}
+}
+
+.offerkit-item__optional-label {
+	display: inline-flex !important;
+	align-items: flex-start !important;
+	gap: 0.45rem !important;
+	cursor: pointer;
+	min-width: 0;
+}
+
+.offerkit-item__optional:focus-visible,
+.offerkit-item__qty-input:focus-visible,
+.offerkit-item__qty-btn:focus-visible,
+.offerkit-item__variation-select:focus-visible,
+.offerkit-summary__cta:focus-visible {
+	outline: 2px solid var(--offerkit-accent) !important;
+	outline-offset: 2px !important;
+}
+
+.offerkit-item__description {
+	font-size: 0.875rem !important;
+	opacity: 0.85;
+	color: var(--offerkit-text) !important;
+
+	p:last-child {
+		margin-bottom: 0 !important;
+	}
+}
+
+.offerkit-item__variation {
+	display: grid !important;
+	gap: 0.3rem !important;
+	width: 100% !important;
+}
+
+.offerkit-item__variation-label {
+	font-size: 0.8rem !important;
+	font-weight: 600 !important;
+	opacity: 0.75;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-item__variation-select {
+	width: 100% !important;
+	min-height: 2.1rem !important;
+	padding: 0.3rem 1.75rem 0.3rem 0.6rem !important;
+	border: 1px solid var(--offerkit-border) !important;
+	border-radius: calc(var(--offerkit-radius) * 0.55) !important;
+	background-color: var(--offerkit-offer-bg, var(--offerkit-card-bg, transparent)) !important;
+	color: var(--offerkit-text) !important;
+	font-size: 0.875rem !important;
+	font-weight: 400 !important;
+	line-height: 1.3 !important;
+	appearance: none !important;
+	background-image:
+		linear-gradient(45deg, transparent 50%, currentcolor 50%),
+		linear-gradient(135deg, currentcolor 50%, transparent 50%) !important;
+	background-position:
+		calc(100% - 1.1rem) calc(50% - 0.15rem),
+		calc(100% - 0.75rem) calc(50% - 0.15rem) !important;
+	background-size: 5px 5px, 5px 5px !important;
+	background-repeat: no-repeat !important;
+	box-shadow: none !important;
+}
+
+.offerkit-item__price {
+	margin: 0 !important;
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: baseline !important;
+	gap: 0.4rem 0.65rem !important;
+}
+
+.offerkit-item__price-row {
+	display: inline-flex !important;
+	flex-wrap: wrap !important;
+	align-items: baseline !important;
+	gap: 0.4rem !important;
+	font-size: 0.95rem !important;
+	font-weight: 700 !important;
+	color: var(--offerkit-text) !important;
+	font-variant-numeric: tabular-nums !important;
+}
+
+.offerkit-item__price-was {
+	font-size: 0.8125rem !important;
+	font-weight: 500 !important;
+	opacity: 0.65 !important;
+	text-decoration: line-through !important;
+}
+
+.offerkit-item__price-now {
+	font-size: 1rem !important;
+	font-weight: 700 !important;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-item__save {
+	display: inline-flex !important;
+	align-items: center !important;
+	padding: 0.15rem 0.5rem !important;
+	border-radius: 999px !important;
+	background: var(--offerkit-badge-bg, var(--offerkit-accent)) !important;
+	color: var(--offerkit-badge-text, #fff) !important;
+	font-size: 0.6875rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.02em !important;
+	line-height: 1.3 !important;
+}
+
+.offerkit-item__qty-label {
+	display: block !important;
+	font-size: 0.8rem !important;
+	margin-bottom: 0.25rem !important;
+	font-weight: 600 !important;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-item__qty-controls {
+	display: inline-flex !important;
+	align-items: stretch !important;
+	gap: 0.25rem !important;
+}
+
+.offerkit-item__qty-btn {
+	min-width: 2.25rem !important;
+	min-height: 2.25rem !important;
+	padding: 0 0.5rem !important;
+	font-size: 1rem !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	cursor: pointer;
+	background: #fff !important;
+	border: 1px solid var(--offerkit-border) !important;
+	border-radius: 0.5rem !important;
+	color: var(--offerkit-text) !important;
+	box-shadow: none !important;
+
+	&:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+}
+
+.offerkit-item__qty-input {
+	width: 4rem !important;
+	min-height: 2.25rem !important;
+	text-align: center !important;
+	font-size: 0.95rem !important;
+	font-weight: 600 !important;
+	border: 1px solid var(--offerkit-border) !important;
+	border-radius: 0.5rem !important;
+	background: #fff !important;
+	color: var(--offerkit-text) !important;
+	box-shadow: none !important;
+
+	&:disabled {
+		opacity: 0.45;
+	}
+}
+
+.offerkit-storefront__collapse {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+
+.offerkit-storefront__collapse-summary {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 0.75rem !important;
+	list-style: none !important;
+	margin: 0 0 0.65rem !important;
+	padding: 0.7rem 0.9rem !important;
+	border: 1px dashed var(--offerkit-border) !important;
+	border-radius: calc(var(--offerkit-radius) * 0.75) !important;
+	background: #fff !important;
+	color: var(--offerkit-text) !important;
+	cursor: pointer !important;
+	user-select: none !important;
+	font-size: 0.875rem !important;
+	font-weight: 650 !important;
+
+	&::-webkit-details-marker {
+		display: none !important;
+	}
+
+	&::marker {
+		content: "" !important;
+		display: none !important;
+	}
+
+	&:hover {
+		border-color: var(--offerkit-accent) !important;
+		background: var(--offerkit-accent-soft, #fce4ec) !important;
+	}
+}
+
+.offerkit-storefront__collapse-label {
+	flex: 1 1 auto !important;
+
+	&.is-open {
+		display: none !important;
+	}
+}
+
+.offerkit-storefront__collapse[open] > .offerkit-storefront__collapse-summary {
+
+	.offerkit-storefront__collapse-label:not(.is-open) {
+		display: none !important;
+	}
+
+	.offerkit-storefront__collapse-label.is-open {
+		display: block !important;
+	}
+}
+
+.offerkit-storefront__collapse-chevron {
+	flex: 0 0 auto !important;
+	width: 0.5rem !important;
+	height: 0.5rem !important;
+	border-right: 2px solid currentcolor !important;
+	border-bottom: 2px solid currentcolor !important;
+	transform: rotate(45deg) !important;
+	opacity: 0.65;
+	transition: transform 0.18s ease !important;
+	margin-top: -0.2rem !important;
+}
+
+.offerkit-storefront__collapse[open] .offerkit-storefront__collapse-chevron {
+	transform: rotate(225deg) !important;
+	margin-top: 0.15rem !important;
+}
+
+.offerkit-storefront__collapse .offerkit-items {
+	margin-top: 0.15rem !important;
+}
+
+.offerkit-summary {
+	display: grid !important;
+	gap: 0.5rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: 0 !important;
+}
+
+.offerkit-summary__card {
+	position: relative !important;
+	padding: 0.7rem 0.85rem !important;
+	margin: 0 !important;
+	overflow: hidden !important;
+
+	/* Solid soft panel — matches item cards, no gradient / side bar. */
+	background: var(--offerkit-accent-soft, #fce4ec) !important;
+	border:
+		1px solid
+		color-mix(in srgb, var(--offerkit-accent) 18%, var(--offerkit-border)) !important;
+	border-radius: var(--offerkit-radius) !important;
+	box-shadow: none !important;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-summary__row {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 0.85rem 1.15rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.offerkit-summary__meta {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 0.4rem !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.offerkit-summary__heading {
+	margin: 0 !important;
+	font-size: 0.7rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.1em !important;
+	text-transform: uppercase !important;
+	color: color-mix(in srgb, var(--offerkit-text) 65%, transparent) !important;
+}
+
+.offerkit-summary__count {
+	margin: 0 !important;
+	font-size: 0.8125rem !important;
+	font-weight: 500 !important;
+	opacity: 0.72;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-summary__save-badge {
+	display: inline-flex !important;
+	align-items: center !important;
+	margin: 0.1rem 0 0 !important;
+	padding: 0.3rem 0.75rem !important;
+	border-radius: 999px !important;
+	background: var(--offerkit-accent) !important;
+	color: var(--offerkit-button-text, #fff) !important;
+	font-size: 0.72rem !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	border: 0 !important;
+	letter-spacing: 0.02em !important;
+
+	&.is-hidden,
+	&[hidden] {
+		display: none !important;
+	}
+}
+
+.offerkit-summary__prices {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-end !important;
+	justify-content: center !important;
+	gap: 0.15rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	text-align: right !important;
+}
+
+.offerkit-summary__was {
+	font-size: 0.82rem !important;
+	font-weight: 500 !important;
+	opacity: 0.5;
+	text-decoration: line-through !important;
+	color: var(--offerkit-text) !important;
+
+	&.is-hidden,
+	&[hidden] {
+		display: none !important;
+	}
+}
+
+.offerkit-summary__now {
+	font-size: 1.7rem !important;
+	font-weight: 800 !important;
+	line-height: 1.05 !important;
+	letter-spacing: -0.03em !important;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-summary__max {
+	margin: 0 !important;
+	font-size: 0.8125rem !important;
+	opacity: 0.8;
+	color: var(--offerkit-text) !important;
+}
+
+.offerkit-summary__error-list {
+	margin: 0 !important;
+	padding-inline-start: 1.25rem !important;
+	color: #ef4444 !important;
+	font-weight: 600 !important;
+}
+
+.offerkit-summary__errors.has-errors {
+	margin: 0 !important;
+	padding: 0.75rem 0.85rem !important;
+	border-radius: calc(var(--offerkit-radius) * 0.75) !important;
+	background: color-mix(in srgb, #ef4444 12%, transparent) !important;
+	border: 1px solid color-mix(in srgb, #ef4444 35%, transparent) !important;
+	color: #ef4444 !important;
+}
+
+.woocommerce .offerkit-storefront .offerkit-summary__cta.button,
+.woocommerce .offerkit-storefront .offerkit-summary__cta,
+.single-product .offerkit-storefront .offerkit-summary__cta.button,
+.single-product .offerkit-storefront .offerkit-summary__cta,
+.offerkit-storefront .offerkit-summary__cta.button,
+.offerkit-storefront .offerkit-summary__cta {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 2.65rem !important;
+	margin: 0 !important;
+	padding: 0.7rem 1rem !important;
+	border: 0 !important;
+	border-radius: var(--offerkit-radius) !important;
+	background: var(--offerkit-accent) !important;
+	background-color: var(--offerkit-accent) !important;
+	background-image: none !important;
+	color: var(--offerkit-button-text) !important;
+	font-size: 0.9rem !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	letter-spacing: normal !important;
+	text-align: center !important;
+	text-decoration: none !important;
+	text-transform: none !important;
+	cursor: pointer !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+	transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+
+	&:hover:not(:disabled),
+	&:focus:not(:disabled) {
+		background: var(--offerkit-button-hover, var(--offerkit-accent)) !important;
+		background-color: var(--offerkit-button-hover, var(--offerkit-accent)) !important;
+		background-image: none !important;
+		color: var(--offerkit-button-text) !important;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+		transform: translateY(-1px);
+	}
+
+	&:active:not(:disabled) {
+		transform: translateY(0);
+		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+	}
+
+	&:disabled {
+		opacity: 0.55;
+		cursor: not-allowed !important;
+		box-shadow: none !important;
+		transform: none;
+	}
+
+	&.is-loading {
+		opacity: 1 !important;
+		cursor: wait !important;
+		gap: 0.55rem !important;
+		pointer-events: none !important;
+	}
+}
+
+.offerkit-summary__cta-spinner {
+	display: inline-block !important;
+	width: 1.05rem !important;
+	height: 1.05rem !important;
+	border: 2px solid rgba(255, 255, 255, 0.35) !important;
+	border-top-color: #fff !important;
+	border-radius: 50% !important;
+	animation: offerkit-spin 0.7s linear infinite !important;
+}
+
+.offerkit-summary__cta-loading-label {
+	font-weight: 700 !important;
+}
+
+@keyframes offerkit-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Stacked = single column. Compact = two-column card grid (1 col on mobile). */
+.offerkit-layout--cards .offerkit-items,
+.offerkit-layout--list .offerkit-items,
+.offerkit-layout--stacked .offerkit-items {
+	display: grid !important;
+	grid-template-columns: 1fr !important;
+	gap: var(--offerkit-spacing) !important;
+}
+
+.offerkit-layout--compact .offerkit-items {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 0.75rem !important;
+	align-items: stretch !important;
+}
+
+.offerkit-layout--compact .offerkit-item {
+	flex-direction: column !important;
+	align-items: stretch !important;
+	height: 100% !important;
+	padding: 0.85rem !important;
+	gap: 0.55rem !important;
+}
+
+.offerkit-layout--compact .offerkit-item__media {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.offerkit-layout--compact .offerkit-item__media img {
+	width: 100% !important;
+	aspect-ratio: 1 !important;
+	max-height: 9rem !important;
+}
+
+.offerkit-layout--compact .offerkit-item__body {
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 0.35rem !important;
+	min-width: 0 !important;
+	flex: 1 !important;
+}
+
+.offerkit-layout--compact .offerkit-item__price {
+	margin-top: auto !important;
+	align-self: flex-start !important;
+}
+
+@media (max-width: 560px) {
+
+	.offerkit-layout--compact .offerkit-items {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+@media (max-width: 480px) {
+
+	.woocommerce .offerkit-storefront,
+	.single-product .offerkit-storefront,
+	.offerkit-storefront {
+		max-width: none !important;
+		--offerkit-image-size: 3.5rem;
+	}
+
+	.offerkit-item {
+		padding: 0.85rem !important;
+		gap: 0.7rem !important;
+	}
+
+	.offerkit-summary__now {
+		font-size: 1.35rem !important;
+	}
+
+	.offerkit-storefront__heading {
+		font-size: 0.75rem !important;
+		letter-spacing: 0.1em !important;
+	}
+}
+
+/* Multi-offer accordion stack (sits outside individual offer roots). */
+.woocommerce .offerkit-offers-stack,
+.single-product .offerkit-offers-stack,
+.offerkit-offers-stack {
+	--bp-stack-accent: #2271b1;
+	--bp-stack-header-bg: #f0f6fc;
+	--bp-stack-border: #dcdcde;
+	--bp-stack-text: #1d2327;
+	--bp-stack-accent-text: #fff;
+	--bp-stack-radius: 8px;
+
+	display: block !important;
+	float: none !important;
+	clear: both !important;
+	flex: 0 0 100% !important;
+	grid-column: 1 / -1 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	margin: 1.25rem 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+	color: var(--bp-stack-text) !important;
+}
+
+.offerkit-offers-stack__intro {
+	margin: 0 0 0.85rem !important;
+}
+
+.offerkit-offers-stack__eyebrow {
+	margin: 0 0 0.25rem !important;
+	font-size: 0.72rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.08em !important;
+	text-transform: uppercase !important;
+
+	/* Derive the muted tone from the configured text colour so dark stacks stay legible. */
+	color: color-mix(in srgb, var(--bp-stack-text) 65%, transparent) !important;
+}
+
+.offerkit-offers-stack__heading {
+	margin: 0 !important;
+	font-size: 1.15rem !important;
+	font-weight: 700 !important;
+	line-height: 1.3 !important;
+	color: var(--bp-stack-text) !important;
+}
+
+.offerkit-offers-stack__list {
+	display: grid !important;
+	gap: 0.65rem !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.offerkit-offers-stack__item {
+	margin: 0 !important;
+	border: 1px solid var(--bp-stack-border) !important;
+	border-radius: var(--bp-stack-radius) !important;
+	background: #fff !important;
+	overflow: hidden !important;
+	box-shadow: none !important;
+	transition: border-color 0.18s ease;
+
+	&[open] {
+		border-color: color-mix(in srgb, var(--bp-stack-accent) 28%, var(--bp-stack-border)) !important;
+		box-shadow: none !important;
+	}
+}
+
+.offerkit-offers-stack__summary {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.75rem !important;
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0.9rem 1rem !important;
+	cursor: pointer !important;
+	user-select: none !important;
+	background: var(--bp-stack-header-bg) !important;
+
+	&::-webkit-details-marker {
+		display: none !important;
+	}
+
+	&::marker {
+		content: "" !important;
+		display: none !important;
+	}
+
+	&:hover {
+		filter: brightness(0.98);
+	}
+}
+
+.offerkit-offers-stack__summary-index {
+	display: inline-grid !important;
+	place-items: center !important;
+	flex: 0 0 auto !important;
+	width: 1.6rem !important;
+	height: 1.6rem !important;
+	border-radius: 999px !important;
+	background: var(--bp-stack-accent) !important;
+	color: var(--bp-stack-accent-text) !important;
+	font-size: 0.75rem !important;
+	font-weight: 700 !important;
+}
+
+.offerkit-offers-stack__summary-title {
+	flex: 1 1 auto !important;
+	font-size: 0.95rem !important;
+	font-weight: 650 !important;
+	line-height: 1.35 !important;
+	color: var(--bp-stack-text) !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.03em !important;
+}
+
+.offerkit-offers-stack__summary-chevron {
+	flex: 0 0 auto !important;
+	width: 0.55rem !important;
+	height: 0.55rem !important;
+	border-right: 2px solid color-mix(in srgb, var(--bp-stack-text) 65%, transparent) !important;
+	border-bottom: 2px solid color-mix(in srgb, var(--bp-stack-text) 65%, transparent) !important;
+	transform: rotate(45deg) !important;
+	transition: transform 0.18s ease !important;
+	margin-top: -0.2rem !important;
+}
+
+.offerkit-offers-stack__item[open] .offerkit-offers-stack__summary-chevron {
+	transform: rotate(225deg) !important;
+	margin-top: 0.15rem !important;
+}
+
+.offerkit-offers-stack__panel {
+	padding: 0.15rem 0.85rem 0.85rem !important;
+	border-top: 1px solid var(--bp-stack-border) !important;
+	background: #fff !important;
+
+	/* Title already shown on the accordion header — avoid the lined heading. */
+	.offerkit-storefront__heading-wrap,
+	.offerkit-offer__title-wrap {
+		display: none !important;
+	}
+
+	.offerkit-storefront {
+		margin: 0.55rem 0 0 !important;
+		max-width: 100% !important;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.offerkit-storefront *,
+	.offerkit-storefront *::before,
+	.offerkit-storefront *::after,
+	.offerkit-offers-stack *,
+	.offerkit-offers-stack *::before,
+	.offerkit-offers-stack *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
