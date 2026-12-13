@@ -73,11 +73,13 @@ final class Inventory_Service {
 					|| ! $this->stock->is_in_stock( $product_id, $variation_id )
 				)
 			) {
+				$product = function_exists( 'wc_get_product' ) ? wc_get_product( $variation_id ? $variation_id : $product_id ) : null;
+				$name    = $product && method_exists( $product, 'get_name' ) ? wp_strip_all_tags( $product->get_name() ) : 'A product in this bundle';
 				$errors[ $prefix . '.stock' ] = sprintf(
 					'onbackorder' === $status
-						? 'Bundle component "%s" is on backorder.'
-						: 'Bundle component "%s" is out of stock.',
-					$item_id
+						? '%s is on backorder.'
+						: '%s is out of stock.',
+					$name
 				);
 				continue;
 			}

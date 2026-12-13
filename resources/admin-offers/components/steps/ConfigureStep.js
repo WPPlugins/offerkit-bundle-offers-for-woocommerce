@@ -10,6 +10,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
+import { previewProduct } from '../../catalog';
 import { searchProducts } from '../../api';
 import {
 	createItemFromProduct,
@@ -45,10 +46,35 @@ function isCatalogProduct( product ) {
  * @return {string}
  */
 function productPrice( product ) {
-	const raw = product?.priceHtml || product?.price || '';
+	if (
+		product?.price !== '' &&
+		Number.isFinite( Number( product?.price ) )
+	) {
+		return new Intl.NumberFormat( undefined, {
+			style: 'currency',
+			currency: window.offerkitOffersAdmin?.currency || 'USD',
+		} ).format( product.price );
+	}
+	const raw = product?.priceHtml || '';
 	return String( raw )
 		.replace( /<[^>]+>/g, '' )
 		.trim();
+}
+
+function catalogPrice( product ) {
+	if ( product.type !== 'variable' || ! product.variations?.length ) {
+		return productPrice( product );
+	}
+	const available = product.variations.filter(
+		( option ) =>
+			option.stock_status !== 'outofstock' && option.selectable !== false
+	);
+	return available.length
+		? 'From ' +
+				productPrice(
+					available.sort( ( a, b ) => a.price - b.price )[ 0 ]
+				)
+		: productPrice( product );
 }
 
 /**
@@ -75,7 +101,7 @@ function discountTypeForMethod( method ) {
 export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 	const [ query, setQuery ] = useState( '' );
 	const [ results, setResults ] = useState( [] );
-	const [ searching, setSearching ] = useState( false );
+	const [ searching, setSearching ] = useState( true );
 	const [ searchError, setSearchError ] = useState( '' );
 	const items = useMemo(
 		() => ( Array.isArray( draft.items ) ? draft.items : [] ),
@@ -90,10 +116,10 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 	useEffect( () => {
 		let cancelled = false;
 		const term = query.trim();
+		setSearching( true );
+		setSearchError( '' );
 		const timer = setTimeout(
 			async () => {
-				setSearching( true );
-				setSearchError( '' );
 				try {
 					const data = await searchProducts(
 						term,
@@ -267,7 +293,10 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 							Products
 						</h3>
 						<p className="bp-configure__help">
-							Add at least two products to this bundle.
+							{ items.length >= 2
+								? items.length +
+								  ' products in this bundle. Add more or adjust them below.'
+								: 'Add at least two products to this bundle.' }
 						</p>
 					</div>
 				</div>
@@ -275,6 +304,7 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 					<div className="bp-configure__search-field">
 						<TextControl
 							label="Search products"
+							placeholder="Product name, SKU or ID"
 							value={ query }
 							onChange={ setQuery }
 							__nextHasNoMarginBottom
@@ -288,7 +318,14 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 						{ searchError }
 					</p>
 				) : null }
-				<ul className="bp-configure__grid">
+				{ ! searching && ! searchError && ! results.length && (
+					<p role="status">
+						{ query.trim()
+							? 'No products found. Try another name or SKU.'
+							: 'Add products in WooCommerce to start a bundle.' }
+					</p>
+				) }
+				<ul className="bp-configure__grid" aria-busy={ searching }>
 					{ results.map( ( product ) => {
 						const selected = items.some(
 							( item ) =>
@@ -318,7 +355,11 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 									<span className="bp-product-card__meta">
 										{ [
 											product.sku,
-											productPrice( product ),
+											catalogPrice( product ),
+											product.stock_status ===
+												'outofstock' && 'Out of stock',
+											product.stock_status ===
+												'onbackorder' && 'On backorder',
 										]
 											.filter( Boolean )
 											.join( ' · ' ) }
@@ -326,7 +367,7 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 								</div>
 								<Button
 									variant="secondary"
-									disabled={ selected }
+									disabled={ searching || selected }
 									onClick={ () => addProduct( product ) }
 								>
 									{ selected ? 'Added' : 'Add' }
@@ -405,7 +446,9 @@ export default function ConfigureStep( { draft, setDraft, errors = {} } ) {
 												`Product #${ item.productId }` }
 										</strong>
 										<span className="bp-configure__selected-price">
-											{ productPrice( item._meta ) }
+											{ productPrice(
+												previewProduct( item )
+											) }
 										</span>
 										<ToggleControl
 											label="Customer can change quantity"

@@ -2,7 +2,7 @@
  * Wizard step 4 — review summary before publish.
  */
 
-import { getOffersAdminConfig } from '../../api';
+import { previewProduct } from '../../catalog';
 import { PRESETS } from '../../presets';
 import { getPublishBlocker as getPublishBlockerFromValidation } from '../../validation';
 
@@ -47,16 +47,7 @@ function formatPricing( pricing ) {
  * @return {JSX.Element}
  */
 export default function ReviewStep( { draft } ) {
-	const { types } = getOffersAdminConfig();
-	const typeMatch = ( types || [] ).find(
-		( t ) => t && t.id === draft.typeId
-	);
-	const typeLabel = typeMatch?.label || draft.typeId || '—';
-	const kindLabel = 'Bundle';
 	const items = Array.isArray( draft.items ) ? draft.items : [];
-	const itemNames = items.map(
-		( item ) => item._meta?.name || `Product #${ item.productId || '?' }`
-	);
 	const presetId = draft.style?.preset || '';
 	const preset = PRESETS.find( ( p ) => p.id === presetId ) || null;
 	const presetLabel = preset?.title || ( presetId ? presetId : 'Custom' );
@@ -65,40 +56,63 @@ export default function ReviewStep( { draft } ) {
 		<div className="bp-review-step">
 			<dl className="bp-review-step__summary">
 				<div className="bp-review-step__row">
-					<dt>Kind</dt>
-					<dd>{ kindLabel }</dd>
-				</div>
-				<div className="bp-review-step__row">
-					<dt>Type</dt>
-					<dd>{ typeLabel }</dd>
-				</div>
-				<div className="bp-review-step__row">
 					<dt>Offer name</dt>
 					<dd>{ draft.name?.trim() || '—' }</dd>
 				</div>
-				<div className="bp-review-step__row">
-					<dt>Product-page label</dt>
-					<dd>{ draft.label?.trim() || '—' }</dd>
-				</div>
+				{ draft.label?.trim() &&
+					draft.label.trim() !== draft.name?.trim() && (
+						<div className="bp-review-step__row">
+							<dt>Product-page label</dt>
+							<dd>{ draft.label.trim() }</dd>
+						</div>
+					) }
 				<div className="bp-review-step__row">
 					<dt>Products</dt>
 					<dd>
 						{ items.length === 0 ? (
 							'None yet'
 						) : (
-							<>
-								<span className="bp-review-step__count">
-									{ items.length }{ ' ' }
-									{ items.length === 1 ? 'item' : 'items' }
-								</span>
-								<ul className="bp-review-step__items">
-									{ itemNames.map( ( name, index ) => (
-										<li key={ `${ name }-${ index }` }>
-											{ name }
-										</li>
-									) ) }
-								</ul>
-							</>
+							<ul className="bp-review-step__items">
+								{ items.map( ( item ) => (
+									<li key={ item.id }>
+										{ item._meta?.image && (
+											<img
+												src={ item._meta.image }
+												alt=""
+												width="44"
+												height="44"
+											/>
+										) }
+										<div>
+											<strong>
+												{ item._meta?.name ||
+													'Product #' +
+														item.productId }
+											</strong>
+											<div className="bp-review-step__muted">
+												{ [
+													item.customerAdjustable
+														? 'Quantity ' +
+														  item.minimumQuantity +
+														  '–' +
+														  ( item.maximumQuantity ||
+																'∞' )
+														: 'Quantity ' +
+														  item.defaultQuantity,
+													item.shopperChoosesVariation &&
+														'Shopper chooses variation',
+													previewProduct( item )
+														.stock_status ===
+														'outofstock' &&
+														'Out of stock',
+												]
+													.filter( Boolean )
+													.join( ' · ' ) }
+											</div>
+										</div>
+									</li>
+								) ) }
+							</ul>
 						) }
 					</dd>
 				</div>
@@ -121,8 +135,9 @@ export default function ReviewStep( { draft } ) {
 				</div>
 			</dl>
 			<p className="bp-review-step__help">
-				Use Save draft to keep working, or Publish offer in the header
-				when you are ready to go live.
+				{ draft.status === 'published'
+					? 'Apply changes to update this bundle on your store.'
+					: 'Save a draft to finish later, or publish when you’re ready.' }
 			</p>
 		</div>
 	);

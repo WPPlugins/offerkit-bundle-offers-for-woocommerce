@@ -301,16 +301,38 @@ final class Price_Preview_Controller {
 			}
 		}
 
+		$mode     = $config['pricing']['taxDisplay'] ?? 'inherit';
+		$product  = 'inherit' !== $mode && function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
+		$format   = static function ( $amount ) use ( $product, $mode ) {
+			return function_exists( 'wc_price' ) ? wc_price( \OfferKit\Storefront\Price_Display::for_display( (float) $amount, $product, $mode ) ) : (string) $amount;
+		};
+		$lines    = $price->get_line_amounts();
+		$units    = array();
+		$quantity = 0;
+		foreach ( $selected as $row ) {
+			$id  = $row['id'] ?? '';
+			$qty = (int) ( $row['quantity'] ?? 1 );
+			if ( $qty > 0 && isset( $lines[ $id ] ) ) {
+				$quantity    += $qty;
+				$units[ $id ] = $format( (float) $lines[ $id ] / $qty );
+			}
+		}
+
 		$data = array(
+			/* translators: %d: number of items in the bundle. */
+			'count_label'     => sprintf( _n( '%d item included', '%d items included', $quantity, 'offerkit-bundle-offers-for-woocommerce' ), $quantity ),
+			/* translators: %d: maximum purchasable bundle quantity. */
+			'stock_label'     => null === $availability->get_max_quantity() ? '' : sprintf( __( 'Maximum available: %d', 'offerkit-bundle-offers-for-woocommerce' ), $availability->get_max_quantity() ),
+			'unit_html'       => $units,
 			'product_id'      => $product_id,
 			'subtotal'        => $price->get_subtotal(),
 			'discount_total'  => $price->get_discount_total(),
 			'total'           => $price->get_total(),
 			'line_amounts'    => $price->get_line_amounts(),
-			'subtotal_html'   => $this->price_html( $price->get_subtotal() ),
-			'discount_html'   => $this->price_html( $price->get_discount_total() ),
-			'total_html'      => $this->price_html( $price->get_total() ),
-			'savings_html'    => $this->price_html( $price->get_discount_total() ),
+			'subtotal_html'   => $format( $price->get_subtotal() ),
+			'discount_html'   => $format( $price->get_discount_total() ),
+			'total_html'      => $format( $price->get_total() ),
+			'savings_html'    => $format( $price->get_discount_total() ),
 			'selected_count'  => $count,
 			'max_purchasable' => $availability->get_max_quantity(),
 			'is_available'    => $availability->is_available(),
@@ -370,17 +392,5 @@ final class Price_Preview_Controller {
 			$out[] = $row;
 		}
 		return $out;
-	}
-
-	/**
-	 * @param string $amount Amount.
-	 * @return string
-	 */
-	private function price_html( $amount ) {
-		if ( function_exists( 'wc_price' ) ) {
-			return wc_price( (float) $amount );
-		}
-
-		return (string) $amount;
 	}
 }

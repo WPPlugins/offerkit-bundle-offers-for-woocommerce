@@ -41,29 +41,16 @@ $offerkit_max_qty     = isset( $offerkit_item['maximum_quantity'] ) ? (int) $off
 $offerkit_in_stock    = ! isset( $offerkit_item['in_stock'] ) || ! empty( $offerkit_item['in_stock'] );
 $offerkit_name        = isset( $offerkit_item['name'] ) ? (string) $offerkit_item['name'] : '';
 $offerkit_permalink   = isset( $offerkit_item['permalink'] ) ? (string) $offerkit_item['permalink'] : '';
-$offerkit_qty_id      = 'offerkit-qty-' . sanitize_title( $offerkit_item_id );
-$offerkit_check_id    = 'offerkit-opt-' . sanitize_title( $offerkit_item_id );
-$offerkit_var_id      = 'offerkit-var-' . sanitize_title( $offerkit_item_id );
+$offerkit_instance    = wp_unique_id( 'item-' );
+$offerkit_qty_id      = 'offerkit-qty-' . $offerkit_instance;
+$offerkit_check_id    = 'offerkit-opt-' . $offerkit_instance;
+$offerkit_var_id      = 'offerkit-var-' . $offerkit_instance;
 $offerkit_shopper_var = ! empty( $offerkit_item['shopper_chooses_variation'] );
 $offerkit_variations  = isset( $offerkit_item['variations'] ) && is_array( $offerkit_item['variations'] ) ? $offerkit_item['variations'] : array();
 $offerkit_attr_label  = isset( $offerkit_item['attribute_label'] ) ? (string) $offerkit_item['attribute_label'] : __( 'Options', 'offerkit-bundle-offers-for-woocommerce' );
 $offerkit_variation   = isset( $offerkit_item['variation_id'] ) ? (int) $offerkit_item['variation_id'] : 0;
 $offerkit_display_qty = max( 1, $offerkit_qty > 0 ? $offerkit_qty : ( isset( $offerkit_item['default_quantity'] ) ? (int) $offerkit_item['default_quantity'] : 1 ) );
 
-if ( $offerkit_shopper_var && $offerkit_variation < 1 && ! empty( $offerkit_variations ) ) {
-	foreach ( $offerkit_variations as $offerkit_vrow ) {
-		if ( is_array( $offerkit_vrow ) && ! empty( $offerkit_vrow['in_stock'] ) && ! empty( $offerkit_vrow['id'] ) ) {
-			$offerkit_variation = (int) $offerkit_vrow['id'];
-			if ( ! empty( $offerkit_vrow['unit_price'] ) ) {
-				$offerkit_item['unit_price'] = (string) $offerkit_vrow['unit_price'];
-			}
-			if ( ! empty( $offerkit_vrow['price_html'] ) ) {
-				$offerkit_item['price_html'] = (string) $offerkit_vrow['price_html'];
-			}
-			break;
-		}
-	}
-}
 ?>
 <li
 	class="offerkit-item<?php echo esc_attr( $offerkit_required ? ' offerkit-item--required' : ' offerkit-item--optional' ); ?><?php echo esc_attr( $offerkit_in_stock ? '' : ' offerkit-item--oos' ); ?><?php echo esc_attr( $offerkit_shopper_var ? ' offerkit-item--has-variants' : '' ); ?>"
@@ -74,7 +61,7 @@ if ( $offerkit_shopper_var && $offerkit_variation < 1 && ! empty( $offerkit_vari
 	data-required="<?php echo esc_attr( $offerkit_required ? '1' : '0' ); ?>"
 	data-min="<?php echo esc_attr( (string) $offerkit_min_qty ); ?>"
 	data-max="<?php echo esc_attr( (string) $offerkit_max_qty ); ?>"
-	data-unit-price="<?php echo esc_attr( (string) ( isset( $offerkit_item['unit_price'] ) ? $offerkit_item['unit_price'] : '0' ) ); ?>"
+	data-unit-price="<?php echo esc_attr( (string) ( $offerkit_item['compare_unit_price'] ?? $offerkit_item['unit_price'] ?? '0' ) ); ?>"
 	data-line-total="<?php echo esc_attr( (string) ( isset( $offerkit_item['line_total'] ) ? $offerkit_item['line_total'] : '0' ) ); ?>"
 	data-in-stock="<?php echo esc_attr( $offerkit_in_stock ? '1' : '0' ); ?>"
 >
@@ -193,7 +180,7 @@ if ( $offerkit_shopper_var && $offerkit_variation < 1 && ! empty( $offerkit_vari
 						<option
 							value="<?php echo esc_attr( (string) $offerkit_vid ); ?>"
 							data-unit-price="<?php echo esc_attr( (string) ( isset( $offerkit_vrow['unit_price'] ) ? $offerkit_vrow['unit_price'] : '0' ) ); ?>"
-							data-price-html="<?php echo esc_attr( (string) ( isset( $offerkit_vrow['price_html'] ) ? wp_strip_all_tags( $offerkit_vrow['price_html'] ) : '' ) ); ?>"
+							data-price-html="<?php echo esc_attr( (string) ( isset( $offerkit_vrow['price_html'] ) ? html_entity_decode( wp_strip_all_tags( $offerkit_vrow['price_html'] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : '' ) ); ?>"
 							data-in-stock="<?php echo esc_attr( empty( $offerkit_vrow['in_stock'] ) ? '0' : '1' ); ?>"
 							<?php selected( $offerkit_variation, $offerkit_vid ); ?>
 							<?php disabled( empty( $offerkit_vrow['in_stock'] ) ); ?>
@@ -207,8 +194,7 @@ if ( $offerkit_shopper_var && $offerkit_variation < 1 && ! empty( $offerkit_vari
 
 		<?php if ( $offerkit_show_prices ) : ?>
 			<?php
-			$offerkit_has_disc = ! empty( $offerkit_item['has_discount'] );
-			$offerkit_save_pct = isset( $offerkit_item['savings_percent'] ) ? (int) $offerkit_item['savings_percent'] : 0;
+			$offerkit_has_disc = ( $offerkit_display['showSavings'] ?? true ) && ! empty( $offerkit_item['has_discount'] );
 			?>
 			<div class="offerkit-item__price">
 				<span class="screen-reader-text"><?php esc_html_e( 'Item price', 'offerkit-bundle-offers-for-woocommerce' ); ?></span>
@@ -222,19 +208,6 @@ if ( $offerkit_shopper_var && $offerkit_variation < 1 && ! empty( $offerkit_vari
 						<?php echo wp_kses( isset( $offerkit_item['price_html'] ) ? $offerkit_item['price_html'] : '', \OfferKit\Core\Escaping::storefront_tags() ); ?>
 					</strong>
 				</span>
-				<?php if ( $offerkit_has_disc && $offerkit_save_pct > 0 ) : ?>
-					<span class="offerkit-item__save">
-						<?php
-						echo esc_html(
-							sprintf(
-								/* translators: %d: savings percent for this line */
-								__( 'Save %d%%', 'offerkit-bundle-offers-for-woocommerce' ),
-								$offerkit_save_pct
-							)
-						);
-						?>
-					</span>
-				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 

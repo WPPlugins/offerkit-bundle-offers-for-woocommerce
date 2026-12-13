@@ -1,3 +1,4 @@
+import { bundleProblem } from './catalog';
 /**
  * Free fixed-bundle wizard validation.
  */
@@ -37,7 +38,8 @@ export function getConfigureErrors( draft ) {
 	if ( items.length === 1 ) {
 		return { items: 'Add one more product — a bundle needs at least two.' };
 	}
-	return {};
+	const problem = bundleProblem( items );
+	return problem ? { items: problem } : {};
 }
 
 /**

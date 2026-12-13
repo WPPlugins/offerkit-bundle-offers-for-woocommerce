@@ -262,7 +262,8 @@ final class Renderer {
 		$pricing_config    = isset( $config['pricing'] ) && is_array( $config['pricing'] ) ? $config['pricing'] : array();
 		$this->tax_display = isset( $pricing_config['taxDisplay'] ) ? (string) $pricing_config['taxDisplay'] : 'inherit';
 		$this->tax_product = function_exists( 'wc_get_product' ) ? wc_get_product( $product_id ) : null;
-		$ui_selected       = $this->default_selection( $config );
+		$variation_lists   = array();
+		$ui_selected       = $this->default_selection( $config, $variation_lists );
 		$selected          = $this->selection_for_post( $ui_selected );
 		$context           = new Bundle_Context( $product_id, $config, $selected, array( 'bundle' => 1 ) );
 
@@ -309,6 +310,7 @@ final class Renderer {
 			$row     = isset( $selected_by[ $id ] )
 				? array_merge( $config_item, $selected_by[ $id ] )
 				: $config_item;
+			$row['options'] = $variation_lists[ $row['productId'] ?? 0 ] ?? array();
 			$items[] = $this->enrich_item( $row, $price, $component_map, $display );
 		}
 
@@ -523,12 +525,13 @@ final class Renderer {
 	}
 
 	/**
-	 * Default selection from configuration (required + default qty for optional).
+	 * Resolve the initial choices before calculating prices or checking inventory.
 	 *
-	 * @param array $config Configuration array.
+	 * @param array $config          Configuration array.
+	 * @param array $variation_lists Per-render cache of WooCommerce options.
 	 * @return array<int, array<string, mixed>>
 	 */
-	private function default_selection( array $config ) {
+	private function default_selection( array $config, array &$variation_lists = array() ) {
 		$items    = isset( $config['items'] ) && is_array( $config['items'] ) ? $config['items'] : array();
 		$selected = array();
 
@@ -546,10 +549,34 @@ final class Renderer {
 				$qty = 1;
 			}
 
+			$product_id   = (int) ( $item['productId'] ?? 0 );
+			$variation_id = (int) ( $item['variationId'] ?? 0 );
+			if ( ! empty( $item['shopperChoosesVariation'] ) && $product_id && function_exists( 'wc_get_product' ) ) {
+				if ( ! isset( $variation_lists[ $product_id ] ) ) {
+					$parent = wc_get_product( $product_id );
+					$variation_lists[ $product_id ] = $parent && method_exists( $parent, 'get_available_variations' )
+						? (array) $parent->get_available_variations()
+						: array();
+				}
+				$first = 0;
+				foreach ( $variation_lists[ $product_id ] as $option ) {
+					if ( ! self::can_choose( $option ) ) {
+						continue;
+					}
+					$id    = (int) $option['variation_id'];
+					$first = $first ? $first : $id;
+					if ( $variation_id === $id ) {
+						$first = $id;
+						break;
+					}
+				}
+				$variation_id = $first;
+			}
+
 			$selected[] = array(
 				'id'          => isset( $item['id'] ) ? (string) $item['id'] : '',
-				'productId'   => isset( $item['productId'] ) ? (int) $item['productId'] : 0,
-				'variationId' => isset( $item['variationId'] ) ? (int) $item['variationId'] : 0,
+				'productId'   => $product_id,
+				'variationId' => $variation_id,
 				'quantity'    => $qty,
 				'required'    => $required,
 				'selected'    => $required || $qty > 0,
@@ -557,6 +584,12 @@ final class Renderer {
 		}
 
 		return $selected;
+	}
+
+	/** Whether this variation can be selected in the storefront. */
+	private static function can_choose( $variation ) {
+		return ! empty( $variation['variation_id'] ) && ! empty( $variation['is_in_stock'] )
+			&& ( $variation['variation_is_active'] ?? true ) && ( $variation['is_purchasable'] ?? true );
 	}
 
 	/**
@@ -685,7 +718,7 @@ final class Renderer {
 				}
 
 				if ( method_exists( $parent, 'get_available_variations' ) ) {
-					foreach ( (array) $parent->get_available_variations() as $variation ) {
+					foreach ( $item['options'] as $variation ) {
 						if ( ! is_array( $variation ) || empty( $variation['variation_id'] ) ) {
 							continue;
 						}
@@ -717,14 +750,14 @@ final class Renderer {
 							'label'      => $label,
 							'unit_price' => number_format( $v_price, $decimals, '.', '' ),
 							'price_html' => $this->format_price_html( number_format( $v_price, $decimals, '.', '' ) ),
-							'in_stock'   => ! empty( $variation['is_in_stock'] ),
+							'in_stock'   => self::can_choose( $variation ),
 						);
 					}
 				}
 			}
 		}
 
-		if ( $shopper_chooses && ! empty( $variations ) ) {
+		if ( $shopper_chooses ) {
 			$any_variation_in_stock = false;
 			foreach ( $variations as $variation_row ) {
 				if ( ! empty( $variation_row['in_stock'] ) ) {
@@ -940,34 +973,10 @@ final class Renderer {
 	 */
 	private function format_price_html( $amount ) {
 		if ( function_exists( 'wc_price' ) ) {
-			return wc_price( $this->apply_tax_display( (float) $amount ) );
+			return wc_price( Price_Display::for_display( (float) $amount, $this->tax_product, $this->tax_display ) );
 		}
 
 		return esc_html( (string) $amount );
-	}
-
-	/**
-	 * Apply this bundle's Tax display override ('incl'/'excl') to a raw amount.
-	 * 'inherit' (the default) leaves the amount untouched — WooCommerce's
-	 * normal shop-wide tax display behaviour already applies to raw prices.
-	 *
-	 * @param float $amount Amount before any tax adjustment.
-	 * @return float
-	 */
-	private function apply_tax_display( $amount ) {
-		if ( ! $this->tax_product || ! in_array( $this->tax_display, array( 'incl', 'excl' ), true ) ) {
-			return $amount;
-		}
-
-		if ( 'incl' === $this->tax_display && function_exists( 'wc_get_price_including_tax' ) ) {
-			return (float) wc_get_price_including_tax( $this->tax_product, array( 'price' => $amount ) );
-		}
-
-		if ( 'excl' === $this->tax_display && function_exists( 'wc_get_price_excluding_tax' ) ) {
-			return (float) wc_get_price_excluding_tax( $this->tax_product, array( 'price' => $amount ) );
-		}
-
-		return $amount;
 	}
 
 	/**

@@ -1,0 +1,27 @@
+.offerkit-storefront {
+
+	[hidden] {
+		display: none !important;
+	}
+
+	.offerkit-item__qty-btn:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	&[aria-busy="true"],
+	&.offerkit-preview-failed {
+
+		.offerkit-summary__prices,
+		.offerkit-summary__save-badge,
+		.offerkit-summary__max,
+		.offerkit-summary__count,
+		.offerkit-item__price-row {
+			visibility: hidden;
+		}
+	}
+
+	[data-offerkit-retry] {
+		margin-block: 8px;
+	}
+}

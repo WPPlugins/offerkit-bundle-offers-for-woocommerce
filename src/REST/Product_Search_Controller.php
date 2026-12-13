@@ -342,6 +342,7 @@ final class Product_Search_Controller {
 							: array(),
 						'price'        => isset( $variation['display_price'] ) ? $variation['display_price'] : null,
 						'sku'          => isset( $variation['sku'] ) ? (string) $variation['sku'] : '',
+						'selectable'   => ( $variation['variation_is_active'] ?? true ) && ( $variation['is_purchasable'] ?? true ),
 						'stock_status' => isset( $variation['is_in_stock'] ) && $variation['is_in_stock']
 							? 'instock'
 							: 'outofstock',

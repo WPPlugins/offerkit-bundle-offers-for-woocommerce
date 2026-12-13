@@ -1,3 +1,4 @@
+import { offerUrl } from './catalog';
 /**
  * REST + admin-ajax helpers for the OfferKit Offers admin.
  *
@@ -66,10 +67,7 @@ export function ensureApiMiddleware() {
 async function restFetch( path, options = {} ) {
 	ensureApiMiddleware();
 	const { restUrl } = getOffersAdminConfig();
-	const base = restUrl.replace( /\/$/, '' );
-	const url = path.startsWith( 'http' )
-		? path
-		: `${ base }${ path.startsWith( '/' ) ? '' : '/' }${ path }`;
+	const url = offerUrl( restUrl, path );
 	return apiFetch( { url, ...options } );
 }
 

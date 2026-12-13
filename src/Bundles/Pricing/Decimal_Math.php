@@ -252,7 +252,7 @@ final class Decimal_Math {
 	/**
 	 * Allocate a total across bases proportionally.
 	 *
-	 * Rounding drift is applied to the last eligible (non-zero base) line so the
+	 * Cumulative rounding keeps fractional shares in the calculation so the
 	 * sum of allocated parts equals $total exactly at the configured scale.
 	 *
 	 * @param string                   $total Total to allocate (already non-negative).
@@ -276,39 +276,21 @@ final class Decimal_Math {
 			return $result;
 		}
 
-		$allocated      = '0';
-		$last_eligible  = null;
-		$eligible_count = 0;
-
+		// Round cumulative amounts, never the weight. Rounding 60/104 to
+		// 0.58 before applying a discount changes a $9.00 share to $9.05.
+		$allocated = '0';
+		$running   = '0';
 		foreach ( $bases as $key => $base ) {
-			$base = $this->non_negative( $base );
-			if ( 0 === $this->compare( $base, '0' ) ) {
-				$result[ $key ] = $this->format( '0' );
-				continue;
+			$running = $this->add( $running, $this->non_negative( $base ) );
+			if ( 0 === $this->compare( $running, $sum ) ) {
+				$target = $total;
+			} elseif ( $this->use_bcmath ) {
+				$target = $this->format( bcdiv( bcmul( $total, $running, 2 * $this->decimals() ), $sum, $this->decimals() + 4 ) );
+			} else {
+				$target = $this->format( (float) $total * (float) $running / (float) $sum );
 			}
-			$last_eligible = $key;
-			++$eligible_count;
-		}
-
-		if ( null === $last_eligible ) {
-			return $result;
-		}
-
-		$seen = 0;
-		foreach ( $bases as $key => $base ) {
-			$base = $this->non_negative( $base );
-			if ( 0 === $this->compare( $base, '0' ) ) {
-				continue;
-			}
-			++$seen;
-			if ( $seen === $eligible_count ) {
-				// Remainder on final eligible line — see BUILD_PROMPT §15.
-				$result[ $key ] = $this->non_negative( $this->sub( $total, $allocated ) );
-				break;
-			}
-			$share          = $this->mul( $total, $this->div( $base, $sum ) );
-			$result[ $key ] = $share;
-			$allocated      = $this->add( $allocated, $share );
+			$result[ $key ] = $this->sub( $target, $allocated );
+			$allocated      = $target;
 		}
 
 		return $result;

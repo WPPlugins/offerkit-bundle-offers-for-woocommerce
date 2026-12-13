@@ -1,93 +1,103 @@
-=== OfferKit - Product Bundle Offers for WooCommerce ===
+=== OfferKit – Product Bundles & Bundle Discounts for WooCommerce ===
 Contributors: wpvoid, freemius
-Tags: woocommerce, product bundles, discounts
+Tags: woocommerce, product bundles, bundle discounts, product kits, bundles
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 8.0
 WC tested up to: 11.3
 Requires Plugins: woocommerce
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create fixed WooCommerce product bundles with configurable quantities, discounts, polished storefront displays, and reliable cart handling.
+Bundle WooCommerce products together, offer a discount and let shoppers choose sizes and quantities right on the product page.
 
 == Description ==
 
-OfferKit lets you package products into fixed kits that sell as a single offer, with a storefront form shoppers can configure and parent/child lines that stay accurate through cart, checkout, and orders.
+Some products just go together. OfferKit lets you group them into a bundle so shoppers can see what’s included, how much they’ll save and what they’ll pay before they add it to their cart.
 
-= Free features =
+Pick products you already sell, choose a discount and preview the bundle as you go. You decide which items stay fixed and where shoppers can choose a size, colour or quantity.
 
-* **Fixed product bundles** Package products into a kit that sells as one offer with a clear discount.
-* **Guided offer wizard** Create and publish kits step by step, with a live storefront preview.
-* **Product-page storefront UI** Shoppers configure and buy the kit on the product page.
-* **Quantities and variations** Let customers adjust quantities and choose variations where you allow it.
-* **Cart, checkout, and order integrity** Keep parent and child lines accurate from cart through to the order.
-* **Style presets** Apply basic storefront colours, presets, and per-offer styling.
-* **JSON import / export** Back up and restore bundle configuration as JSON.
-* **Overview tools** Local order and revenue counters, diagnostics, and privacy policy suggestions.
+= Build a bundle =
 
-= Pro features =
+* **Find products quickly.** Search your WooCommerce catalogue by name, SKU or product ID.
+* **Choose your pricing.** Take a percentage or a fixed amount off the bundle, or keep the usual product prices.
+* **Set the options.** Pick a variation yourself or let shoppers choose. Set a starting quantity and limits for each adjustable item.
+* **Match your shop.** Choose a list or grid, start with a style preset and customise the colours and button text.
+* **Check before publishing.** Review the products, quantities and discount together. Save a draft if you want to finish later.
 
-You can try OfferKit Pro as a separate download for seven days. The free plugin has no time limit.
+= Make it easy to shop the set =
 
-* ⭐ **Volume / quantity discounts** Offer tiered “buy more, save more” pricing on your kits.
-* ⭐ **Complementary product offers** Suggest companion products on a host product page.
-* ⭐ **Gift with purchase** Attach a free or discounted gift when customers buy a product.
-* ⭐ **Dynamic campaigns** Run conditional product-page campaigns with targeting rules.
-* ⭐ **Offer scheduling** Show offers only between start and end dates you choose.
-* ⭐ **Shortcodes and blocks** Place offers with the OfferKit shortcode or Gutenberg block.
-* ⭐ **Analytics dashboard** Track offer performance beyond the free Overview counters.
-* ⭐ **CSV bulk import / export** Move configurations in bulk with CSV (JSON remains free).
+Shoppers can choose available options, see the total update and add the whole bundle in one go. The products stay linked to the bundle in WooCommerce, so you can see exactly which items to pack.
+
+= Keep track of your bundles =
+
+See which offers are live, turn them on or off and check bundle orders, revenue and add-to-cart activity from the overview. You can also export and import your bundle settings as JSON.
+
+= Optional OfferKit Pro =
+
+The free plugin includes everything above. A separate Pro download adds more ways to run offers, with a seven-day trial available.
+
+* **Volume discounts** reward shoppers for buying more of the same product.
+* **Complementary offers** suggest products that go well with the one a shopper is viewing.
+* **Gifts with purchase** add a free or discounted item to a qualifying purchase.
+* **Scheduled campaigns** let you choose when an offer runs and who sees it.
+* **Blocks and shortcodes** let you place offers in other parts of your site.
+* **Detailed analytics and CSV tools** help you review performance and move offers in bulk.
 
 == Installation ==
 
-1. Upload the `offerkit-bundle-offers-for-woocommerce` folder to `/wp-content/plugins/`, or install from Plugins → Add New.
-2. Activate the plugin through the Plugins screen.
-3. Ensure WooCommerce is installed and active.
-4. Go to WooCommerce → Product Bundles and use **Create offer** to build your first kit.
+1. Install and activate WooCommerce.
+2. Install and activate OfferKit from Plugins → Add New.
+3. Go to WooCommerce → Product Bundles and choose **Create offer**.
+4. Choose **Bundle**, give it a name and add at least two products.
+5. Preview your bundle, then save a draft or publish it.
 
 == Frequently Asked Questions ==
 
-= Does OfferKit require WooCommerce? =
+= Can I still sell the products individually? =
 
-Yes. OfferKit is a WooCommerce extension and will not run without it.
+Yes. A bundle uses products from your existing catalogue. The bundle discount applies when shoppers buy the set, so you can keep selling each product at its usual price.
 
-= How do I create a bundle? =
+= Can shoppers choose what goes in the bundle? =
 
-Go to WooCommerce → Product Bundles, then open **Create offer**. The wizard walks you through naming the kit, choosing products, and publishing it.
+You choose the products in a fixed bundle. Shoppers can pick variations and adjust quantities where you allow it. They can’t swap a product for a different one.
 
-= Can customers choose quantities or variations? =
+= Can I sell a bundle without a discount? =
 
-Yes, when you allow it in the bundle settings. Shoppers can adjust quantities and pick variations on the product page before adding the kit to the cart.
+Yes. Choose **Sum of components** under Pricing. The bundle total will follow the prices and quantities of the selected items.
 
-= Does inventory update for the items inside a kit? =
+= What happens if a size sells out? =
 
-Yes. When a kit is purchased, OfferKit keeps parent and child order lines linked so stock for the included products can be handled correctly.
+When shoppers choose the variation, OfferKit starts with an available option and uses its price. If a required item is unavailable, shoppers can’t add that selection to the cart.
 
-== External services ==
+= How does a bundle appear in an order? =
 
-You can use the free plugin without a Freemius account. If you opt in to usage reporting, Freemius receives your email address, site URL, software versions and activation events. Freemius also handles Pro trials, billing and licenses. See its [privacy policy](https://freemius.com/privacy/) and [terms](https://freemius.com/terms/).
+The order shows the bundle and the products inside it, including the selected variations and quantities. The bundle carries the price, so the included products aren’t charged twice.
 
-== Development source ==
+= Can I pause an offer without deleting it? =
 
-Human-readable JavaScript and SCSS source is included in `resources/`. The build configuration and dependency manifests are included in `webpack.config.js`, `package.json`, and `package-lock.json`.
+Yes. Go to WooCommerce → Product Bundles and turn off the **Live** switch for that offer. Its settings are saved for next time.
 
-1. Install Node.js 18 or newer.
-2. Run `npm install`.
-3. Run `npm run build:assets`.
+= Do I need a Freemius account to use OfferKit? =
 
-Third-party source packages and their versions are declared in `package.json` and locked in `package-lock.json`.
+No. Choose **Skip** during setup to use the free plugin without an account. If you opt in to usage reporting, OfferKit shares your email address, site URL, software versions and activation events with Freemius. Freemius also handles Pro trials, payments and licences. See its [privacy policy](https://freemius.com/privacy/) and [terms](https://freemius.com/terms/).
 
 == Screenshots ==
 
-1. Overview dashboard with bundle orders, add-to-cart activity, revenue, and offer management.
-2. Offer group appearance settings with style presets, custom colours, and a live preview.
-3. Guided offer editor for choosing an offer type, naming the offer, and previewing the storefront widget.
-4. WordPress dashboard widget with bundle revenue, orders, add-to-cart activity, and recent sales performance.
+1. Choose a size and quantity, see the savings and add the whole bundle to the cart.
+2. Find products and set a discount with a live preview alongside the editor.
+3. Try a two-column grid and customise the colours, corners and button text.
+4. Check the products, quantity limits and shopper choices before saving.
+5. Manage live bundles and review orders, revenue and cart activity in a sample store.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fixed bundle prices and item counts when shoppers change options.
+* Improved product search and the bundle preview.
+* Made bundles easier to review before publishing.
 
 = 1.0.1 =
 * Added a free 7-day Pro trial.
@@ -97,6 +107,9 @@ Third-party source packages and their versions are declared in `package.json` an
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes bundle prices when the cheapest variation is sold out.
 
 = 1.0.1 =
 Includes security fixes and a free 7-day Pro trial.

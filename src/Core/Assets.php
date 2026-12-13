@@ -158,7 +158,9 @@ final class Assets {
 			'currencySymbol' => function_exists( 'get_woocommerce_currency_symbol' ) ? get_woocommerce_currency_symbol() : '',
 			'pricing'        => array(),
 			'strings'        => array(
-				'unavailable' => __( 'This selection is not available.', 'offerkit-bundle-offers-for-woocommerce' ),
+				'previewError'  => __( 'Could not update the price. Please try again.', 'offerkit-bundle-offers-for-woocommerce' ),
+				'quantityError' => __( 'Check the quantities in this bundle.', 'offerkit-bundle-offers-for-woocommerce' ),
+				'unavailable'   => __( 'This selection is not available.', 'offerkit-bundle-offers-for-woocommerce' ),
 			),
 		);
 
@@ -390,6 +392,7 @@ final class Assets {
 
 		$localize = array(
 			'restUrl'       => esc_url_raw( rest_url( 'offerkit/v1' ) ),
+			'currency'      => function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD',
 			'proRestUrl'    => '',
 			'nonce'         => wp_create_nonce( 'wp_rest' ),
 			'ajaxUrl'       => admin_url( 'admin-ajax.php' ),

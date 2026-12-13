@@ -45,7 +45,7 @@ const STEPS = [
 	{
 		id: 4,
 		title: 'Review & publish',
-		body: 'Check the summary, then save as draft or publish the offer.',
+		body: 'Check the products, quantities and discount before saving.',
 	},
 ];
 

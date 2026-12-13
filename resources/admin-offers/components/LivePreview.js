@@ -1,3 +1,4 @@
+import { previewProduct } from '../catalog';
 /**
  * Polished fixed-bundle preview for the Free offer wizard.
  */
@@ -9,7 +10,7 @@ import { defaultLabelForType } from '../offerLabels';
 import { getPreviewHints } from '../validation';
 
 function itemUnitAmount( item ) {
-	const meta = item?._meta || {};
+	const meta = previewProduct( item );
 	const direct = Number( meta.price );
 	if ( Number.isFinite( direct ) ) {
 		return direct;
@@ -27,7 +28,7 @@ function formatMoney( amount ) {
 	try {
 		return new Intl.NumberFormat( undefined, {
 			style: 'currency',
-			currency: 'USD',
+			currency: window.offerkitOffersAdmin?.currency || 'USD',
 		} ).format( amount );
 	} catch ( error ) {
 		return `$${ Number( amount ).toFixed( 2 ) }`;
@@ -51,7 +52,7 @@ function priceAfterDiscount( subtotal, pricing ) {
 
 function itemStockCode( item ) {
 	const status = String(
-		item?._meta?.stock_status || 'instock'
+		previewProduct( item ).stock_status || 'instock'
 	).toLowerCase();
 	if ( status.includes( 'back' ) ) {
 		return 'onbackorder';
@@ -88,7 +89,8 @@ export default function LivePreview( { draft } ) {
 		0
 	);
 	const { original, discounted } = priceAfterDiscount( subtotal, pricing );
-	const hasDiscount = discounted < original - 0.0001;
+	const hasDiscount =
+		display.showSavings !== false && discounted < original - 0.0001;
 	const savingPercent =
 		hasDiscount && original > 0
 			? Math.round( ( ( original - discounted ) / original ) * 100 )
@@ -198,11 +200,23 @@ export default function LivePreview( { draft } ) {
 							</div>
 							{ item.shopperChoosesVariation ? (
 								<span className="bp-offers-preview__variant-mock">
-									Variation <em>Shopper selects</em>
+									Variation{ ' ' }
+									<em>
+										{ Object.values(
+											previewProduct( item ).attributes ||
+												{}
+										)
+											.filter( Boolean )
+											.join( ' / ' ) ||
+											'Shopper selects' }
+									</em>
 								</span>
 							) : null }
 							<div className="bp-offers-preview__bundle-price">
-								<strong>{ formatMoney( unit ) }</strong>
+								<strong>
+									{ formatMoney( unit ) }
+									{ quantity > 1 && ' each' }
+								</strong>
 							</div>
 						</div>
 					</li>

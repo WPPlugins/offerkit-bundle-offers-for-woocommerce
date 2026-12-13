@@ -21,6 +21,7 @@ if ( empty( $offerkit_view ) || ! is_array( $offerkit_view ) ) {
 
 $offerkit_layout_class  = isset( $offerkit_view['layout_class'] ) ? (string) $offerkit_view['layout_class'] : 'offerkit-layout--stacked';
 $offerkit_field_name    = isset( $offerkit_view['field_name'] ) ? (string) $offerkit_view['field_name'] : 'offerkit_selected';
+$offerkit_instance_id   = wp_unique_id( 'bundle-' );
 $offerkit_product_id    = isset( $offerkit_view['product_id'] ) ? (int) $offerkit_view['product_id'] : 0;
 $offerkit_items         = isset( $offerkit_view['items'] ) && is_array( $offerkit_view['items'] ) ? $offerkit_view['items'] : array();
 $offerkit_display       = isset( $offerkit_view['display'] ) && is_array( $offerkit_view['display'] ) ? $offerkit_view['display'] : array();
@@ -89,13 +90,13 @@ $offerkit_style_attr = \OfferKit\Core\Css::inline_style( $offerkit_css );
 	data-product-id="<?php echo esc_attr( (string) $offerkit_product_id ); ?>"
 	data-host-product-id="<?php echo esc_attr( (string) ( isset( $offerkit_view['host_product_id'] ) ? (int) $offerkit_view['host_product_id'] : 0 ) ); ?>"
 	data-available="<?php echo esc_attr( $offerkit_available ? '1' : '0' ); ?>"
-	aria-labelledby="offerkit-heading-<?php echo esc_attr( (string) $offerkit_product_id ); ?>"
+	aria-labelledby="offerkit-heading-<?php echo esc_attr( $offerkit_instance_id ); ?>"
 	<?php echo $offerkit_style_attr ? ' style="' . esc_attr( $offerkit_style_attr ) . '"' : ''; ?>
 >
 	<input
 		type="hidden"
 		name="<?php echo esc_attr( $offerkit_field_name ); ?>"
-		id="offerkit-selected-<?php echo esc_attr( (string) $offerkit_product_id ); ?>"
+		id="offerkit-selected-<?php echo esc_attr( $offerkit_instance_id ); ?>"
 		class="offerkit-selected-input"
 		value="<?php echo esc_attr( $offerkit_selected_json ); ?>"
 		data-offerkit-selected
@@ -114,7 +115,7 @@ $offerkit_style_attr = \OfferKit\Core\Css::inline_style( $offerkit_css );
 	?>
 		<div class="offerkit-storefront__heading-wrap">
 			<span class="offerkit-storefront__heading-rule" aria-hidden="true"></span>
-			<h2 id="offerkit-heading-<?php echo esc_attr( (string) $offerkit_product_id ); ?>" class="offerkit-storefront__heading">
+			<h2 id="offerkit-heading-<?php echo esc_attr( $offerkit_instance_id ); ?>" class="offerkit-storefront__heading">
 				<?php echo esc_html( $offerkit_heading ); ?>
 			</h2>
 			<span class="offerkit-storefront__heading-rule" aria-hidden="true"></span>

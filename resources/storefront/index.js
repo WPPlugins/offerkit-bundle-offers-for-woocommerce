@@ -2,6 +2,7 @@
  * OfferKit storefront (free) — selection sync + live summary preview.
  */
 import './index.scss';
+import { createPreview, refreshDetails } from './preview';
 
 const rootSelector = '[data-offerkit-storefront]';
 
@@ -136,7 +137,7 @@ function formatMoney( amount, cfg, decimals ) {
  */
 function decodeEntities( html ) {
 	const raw = String( html || '' )
-		.replace( /<[^>]+>/g, ' ' )
+		.replace( /<[^>]+>/g, '' )
 		.replace( /\s+/g, ' ' )
 		.trim();
 	if ( ! raw ) {
@@ -152,6 +153,10 @@ function decodeEntities( html ) {
  * @param {Object}      data
  */
 function updateSummary( root, data ) {
+	const showSavings =
+		root.querySelector( '[data-offerkit-summary]' )?.dataset.showSavings !==
+		'0';
+	refreshDetails( root, data, showSavings );
 	const subEl = root.querySelector( '[data-offerkit-subtotal]' );
 	const totalEl = root.querySelector( '[data-offerkit-total]' );
 	const errEl = root.querySelector( '[data-offerkit-errors]' );
@@ -161,7 +166,7 @@ function updateSummary( root, data ) {
 
 	if ( subEl && data.subtotal_html ) {
 		subEl.innerHTML = data.subtotal_html;
-		const showWas = Boolean( data.has_discount );
+		const showWas = showSavings && Boolean( data.has_discount );
 		subEl.hidden = ! showWas;
 		subEl.classList.toggle( 'is-hidden', ! showWas );
 	}
@@ -170,7 +175,7 @@ function updateSummary( root, data ) {
 	}
 	if ( badge ) {
 		const pct = parseInt( data.savings_percent, 10 ) || 0;
-		if ( pct > 0 ) {
+		if ( showSavings && pct > 0 ) {
 			badge.hidden = false;
 			badge.classList.remove( 'is-hidden' );
 			badge.textContent = `Save ${ pct }%`;
@@ -219,59 +224,6 @@ function escapeHtml( str ) {
 
 /**
  * @param {HTMLElement} root
- * @param {object[]}    selected
- * @param {Object}      cfg
- * @return {Promise<void>}
- */
-async function restPreview( root, selected, cfg ) {
-	const productId =
-		parseInt( root.dataset.productId || '', 10 ) || cfg.productId || 0;
-	if ( ! cfg.restUrl || ! productId ) {
-		clientPreview( root, selected, cfg );
-		return;
-	}
-
-	const url = `${ cfg.restUrl.replace(
-		/\/$/,
-		''
-	) }/bundles/${ productId }/price-preview`;
-	// Preview this offer's own quantity, not the host product's qty input.
-	const quantity = Math.max(
-		1,
-		parseInt( root.dataset.bpQuantity || '1', 10 ) || 1
-	);
-
-	try {
-		const res = await fetch( url, {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Accept: 'application/json',
-			},
-			credentials: 'same-origin',
-			body: JSON.stringify( { selected, quantity } ),
-		} );
-		if ( ! res.ok ) {
-			throw new Error( 'preview failed' );
-		}
-		const data = await res.json();
-		const subtotal = parseFloat( data.subtotal ) || 0;
-		const discount = parseFloat( data.discount_total || data.savings ) || 0;
-		updateSummary( root, {
-			...data,
-			savings_percent:
-				subtotal > 0 && discount > 0
-					? Math.round( ( discount / subtotal ) * 100 )
-					: 0,
-			has_discount: discount > 0.0001,
-		} );
-	} catch ( e ) {
-		clientPreview( root, selected, cfg );
-	}
-}
-
-/**
- * @param {HTMLElement} root
  */
 function refreshQtyDisabled( root ) {
 	root.querySelectorAll( '[data-offerkit-item]' ).forEach( ( el ) => {
@@ -281,7 +233,18 @@ function refreshQtyDisabled( root ) {
 		el.querySelectorAll(
 			'[data-offerkit-qty], [data-offerkit-qty-step], [data-offerkit-variation]'
 		).forEach( ( control ) => {
-			control.disabled = ! enabled;
+			const input = el.querySelector( '[data-offerkit-qty]' );
+			const step = Number( control.dataset.offerkitQtyStep );
+			control.disabled =
+				! enabled ||
+				Boolean(
+					input &&
+						( ( step < 0 &&
+							Number( input.value ) <= Number( input.min ) ) ||
+							( step > 0 &&
+								input.max &&
+								Number( input.value ) >= Number( input.max ) ) )
+				);
 		} );
 	} );
 }
@@ -366,16 +329,6 @@ function applyVariationChoice( select ) {
 		const inStock = option.getAttribute( 'data-in-stock' );
 		if ( inStock !== null ) {
 			item.dataset.inStock = inStock;
-		}
-		const priceNow = item.querySelector( '.offerkit-item__price-now' );
-		const priceRow = item.querySelector( '[data-offerkit-item-price]' );
-		const priceHtml = option.getAttribute( 'data-price-html' );
-		if ( priceHtml ) {
-			if ( priceNow ) {
-				priceNow.textContent = priceHtml;
-			} else if ( priceRow ) {
-				priceRow.textContent = priceHtml;
-			}
 		}
 	}
 }
@@ -538,16 +491,21 @@ function bindOffersStack() {
  * @param {Object}      cfg
  */
 function bindRoot( root, cfg ) {
-	const schedulePreview = debounce( () => {
+	const preview = createPreview( root, cfg, updateSummary );
+	const schedulePreview = () => {
 		const selected = collectSelection( root );
 		syncHiddenField( root, selected );
 		refreshQtyDisabled( root );
 		if ( cfg.useRestPreview ) {
-			restPreview( root, selected, cfg );
+			preview( selected );
 		} else {
 			clientPreview( root, selected, cfg );
 		}
-	}, 180 );
+	};
+	root.querySelector( '[data-offerkit-retry]' )?.addEventListener(
+		'click',
+		schedulePreview
+	);
 
 	root.addEventListener( 'change', ( event ) => {
 		const t = event.target;
@@ -615,25 +573,6 @@ function bindRoot( root, cfg ) {
 	syncHiddenField( root, selected );
 	refreshQtyDisabled( root );
 	syncCtaAvailability( root );
-	schedulePreview();
-}
-
-/**
- * @param {Function} fn
- * @param {number}   wait
- * @return {Function}
- */
-function debounce( fn, wait ) {
-	let timer = null;
-	return function debounced( ...args ) {
-		if ( timer ) {
-			clearTimeout( timer );
-		}
-		timer = setTimeout( () => {
-			timer = null;
-			fn.apply( this, args );
-		}, wait );
-	};
 }
 
 function init() {

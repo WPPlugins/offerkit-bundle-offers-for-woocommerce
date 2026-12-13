@@ -33,19 +33,23 @@ $offerkit_button_text  = isset( $offerkit_style['buttonText'] ) && '' !== (strin
 	: __( 'Add Bundle to Cart', 'offerkit-bundle-offers-for-woocommerce' );
 $offerkit_max          = array_key_exists( 'max_purchasable', $offerkit_view ) ? $offerkit_view['max_purchasable'] : null;
 $offerkit_available    = ! isset( $offerkit_view['is_available'] ) || ! empty( $offerkit_view['is_available'] );
-$offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit_view['items'] )
-	? count( $offerkit_view['items'] )
-	: 0;
+$offerkit_heading_id   = wp_unique_id( 'offerkit-summary-' );
+$offerkit_item_count   = 0;
+foreach ( $offerkit_view['items'] ?? array() as $offerkit_row ) {
+	if ( ! empty( $offerkit_row['selected'] ) ) {
+		$offerkit_item_count += (int) $offerkit_row['quantity'];
+	}
+}
 ?>
-<aside class="offerkit-summary" data-offerkit-summary aria-labelledby="offerkit-summary-heading">
+<aside class="offerkit-summary" data-offerkit-summary data-show-savings="<?php echo $offerkit_show_savings ? '1' : '0'; ?>" aria-labelledby="<?php echo esc_attr( $offerkit_heading_id ); ?>">
 	<div class="offerkit-summary__card">
 		<div class="offerkit-summary__row">
 			<div class="offerkit-summary__meta">
-				<p id="offerkit-summary-heading" class="offerkit-summary__heading">
+				<p id="<?php echo esc_attr( $offerkit_heading_id ); ?>" class="offerkit-summary__heading">
 					<?php esc_html_e( 'Bundle total', 'offerkit-bundle-offers-for-woocommerce' ); ?>
 				</p>
-				<?php if ( $offerkit_item_count > 0 ) : ?>
-					<p class="offerkit-summary__count">
+
+					<p class="offerkit-summary__count" data-offerkit-count>
 						<?php
 						echo esc_html(
 							sprintf(
@@ -56,7 +60,6 @@ $offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit
 						);
 						?>
 					</p>
-				<?php endif; ?>
 				<?php if ( $offerkit_show_savings && $offerkit_savings_pct > 0 ) : ?>
 					<span class="offerkit-summary__save-badge" data-offerkit-save-badge>
 						<?php
@@ -74,7 +77,7 @@ $offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit
 				<?php endif; ?>
 			</div>
 
-			<div class="offerkit-summary__prices">
+			<div class="offerkit-summary__prices" aria-live="polite" aria-atomic="true">
 				<?php if ( $offerkit_show_savings && $offerkit_has_discount ) : ?>
 					<s class="offerkit-summary__was" data-offerkit-subtotal>
 						<?php echo wp_kses( isset( $offerkit_prices['subtotal_html'] ) ? $offerkit_prices['subtotal_html'] : '', \OfferKit\Core\Escaping::storefront_tags() ); ?>
@@ -89,8 +92,8 @@ $offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit
 		</div>
 	</div>
 
-	<?php if ( null !== $offerkit_max ) : ?>
-		<p class="offerkit-summary__max" data-offerkit-max>
+
+		<p class="offerkit-summary__max" data-offerkit-max <?php echo null === $offerkit_max ? 'hidden' : ''; ?>>
 			<?php
 			printf(
 				/* translators: %d: maximum purchasable bundle quantity */
@@ -99,7 +102,6 @@ $offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit
 			);
 			?>
 		</p>
-	<?php endif; ?>
 
 	<div
 		class="<?php echo esc_attr( 'offerkit-summary__errors' . ( ! empty( $offerkit_errors ) ? ' has-errors' : '' ) ); ?>"
@@ -117,6 +119,7 @@ $offerkit_item_count   = isset( $offerkit_view['items'] ) && is_array( $offerkit
 		<?php endif; ?>
 	</div>
 
+	<button type="button" data-offerkit-retry hidden><?php esc_html_e( 'Retry price update', 'offerkit-bundle-offers-for-woocommerce' ); ?></button>
 	<button
 		type="button"
 		class="offerkit-summary__cta single_add_to_cart_button button alt"

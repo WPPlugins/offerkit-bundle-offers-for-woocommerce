@@ -104,6 +104,7 @@ function DeleteOfferModal( { offer, busy, onClose, onConfirm } ) {
 export default function OffersList( { onCreate, onEdit } ) {
 	const { strings } = getOffersAdminConfig();
 	const [ offers, setOffers ] = useState( [] );
+	const [ attempt, setAttempt ] = useState( 0 );
 	const [ loading, setLoading ] = useState( true );
 	const [ error, setError ] = useState( '' );
 	const [ toggling, setToggling ] = useState( {} );
@@ -149,7 +150,7 @@ export default function OffersList( { onCreate, onEdit } ) {
 		return () => {
 			cancelled = true;
 		};
-	}, [ strings.loadError ] );
+	}, [ strings.loadError, attempt ] );
 
 	const onToggle = async ( offer, enabled ) => {
 		setToggling( ( previous ) => ( { ...previous, [ offer.id ]: true } ) );
@@ -203,8 +204,22 @@ export default function OffersList( { onCreate, onEdit } ) {
 			{ error ? (
 				<Notice
 					status="error"
-					isDismissible
+					isDismissible={ offers.length > 0 }
 					onRemove={ () => setError( '' ) }
+					actions={
+						offers.length
+							? []
+							: [
+									{
+										label: 'Try again',
+										onClick: () => {
+											setLoading( true );
+											setError( '' );
+											setAttempt( attempt + 1 );
+										},
+									},
+							  ]
+					}
 				>
 					{ error }
 				</Notice>
@@ -214,7 +229,7 @@ export default function OffersList( { onCreate, onEdit } ) {
 					<Spinner /> Loading…
 				</div>
 			) : null }
-			{ ! loading && offers.length === 0 ? (
+			{ ! loading && ! error && offers.length === 0 ? (
 				<div className="bp-offers-list__empty">
 					<h2>{ strings.emptyTitle || 'No bundles yet' }</h2>
 					<p>

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       OfferKit - Product Bundle Offers for WooCommerce
- * Description:       Create product bundles for WooCommerce, with cart integrity, flexible storefront display, and analytics.
- * Version:           1.0.1
+ * Description:       Bundle WooCommerce products together, offer a discount and let shoppers choose sizes and quantities right on the product page.
+ * Version:           1.0.2
  * Author:            WPVOID
  * Text Domain:       offerkit-bundle-offers-for-woocommerce
  * Domain Path:       /languages
@@ -31,7 +31,7 @@ if ( function_exists( 'offerkit_fs' ) ) {
 	 * `function_exists` CALL ABOVE TO PROPERLY WORK.
 	 */
 	if ( ! function_exists( 'offerkit_fs' ) ) {
-		define( 'OFFERKIT_VERSION', '1.0.1' );
+		define( 'OFFERKIT_VERSION', '1.0.2' );
 		define( 'OFFERKIT_FILE', __FILE__ );
 		define( 'OFFERKIT_PATH', plugin_dir_path( __FILE__ ) );
 		define( 'OFFERKIT_URL', plugin_dir_url( __FILE__ ) );
