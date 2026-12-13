@@ -24,6 +24,7 @@ export function getOffersAdminConfig() {
 		appUrl: cfg?.appUrl || '',
 		upgradeUrl: cfg?.upgradeUrl || '',
 		checkoutUrl: cfg?.checkoutUrl || '',
+		trialUrl: cfg?.trialUrl || '',
 		strings: cfg?.strings || {},
 		types: Array.isArray( cfg?.types ) ? cfg.types : [],
 		settings:

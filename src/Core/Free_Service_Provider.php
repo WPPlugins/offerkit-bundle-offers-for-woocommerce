@@ -414,6 +414,7 @@ final class Free_Service_Provider implements Service_Provider_Interface {
 				$localize['diagnostics']   = $diag_rows;
 				$localize['upgradeRows']   = Upgrade_Page::comparison_rows();
 				$localize['checkoutUrl']   = Upgrade_Page::checkout_url();
+				$localize['trialUrl']      = Upgrade_Page::trial_url();
 				$localize['deleteData']    = get_option( Settings_Page::DELETE_DATA_OPTION, 'no' );
 				$localize['settingsNonce'] = wp_create_nonce( Settings_Page::AJAX_SAVE_NONCE );
 				$localize['tools']         = array(

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OfferKit - Product Bundle Offers for WooCommerce 1.0.0\n"
+"Project-Id-Version: OfferKit - Product Bundle Offers for WooCommerce 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wpvoid.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-03T23:39:36.953Z\n"
+"POT-Creation-Date: 2026-12-13T01:13:20.045Z\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: OfferKit generate-pot.mjs\n"
 "X-Domain: offerkit-bundle-offers-for-woocommerce\n"
@@ -25,7 +25,7 @@ msgstr ""
 msgid "—"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:563
+#: src/Bundles/Cart/Cart_Hooks.php:574
 msgid "\"%s\" cannot be ordered right now because one of its items is unavailable. Remove the bundle to continue checking out."
 msgstr ""
 
@@ -37,15 +37,15 @@ msgstr ""
 msgid "%d offer available"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:198
+#: src/Admin/Product_Data/Product_Data_Panel.php:196
 msgid "%s (implementation unavailable)"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:760
+#: src/Admin/Analytics/Free_Analytics.php:761
 msgid "%s in the last 30 days"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:566
+#: src/Bundles/Cart/Cart_Hooks.php:577
 msgid "A bundle in your cart cannot be ordered right now because one of its items is unavailable. Remove it to continue checking out."
 msgstr ""
 
@@ -54,7 +54,7 @@ msgstr ""
 msgid "A valid offer ID is required."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:510
+#: src/Admin/Product_Data/Product_Data_Panel.php:508
 #: src/REST/Bundle_Controller.php:151
 #: src/REST/Bundle_Controller.php:87
 #: src/REST/Price_Preview_Controller.php:145
@@ -73,7 +73,7 @@ msgstr ""
 msgid "Accent text colour"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:696
+#: src/Admin/Product_Data/Product_Data_Panel.php:694
 msgid "Add at least one bundle item before the kit can be purchased. Settings were saved."
 msgstr ""
 
@@ -85,12 +85,12 @@ msgstr ""
 msgid "Add to bundle"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:783
-#: src/Admin/Analytics/Free_Analytics.php:947
+#: src/Admin/Analytics/Free_Analytics.php:784
+#: src/Admin/Analytics/Free_Analytics.php:948
 msgid "Add to carts"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:384
+#: src/Admin/Product_Data/Product_Data_Panel.php:382
 msgid "After add to cart"
 msgstr ""
 
@@ -102,11 +102,11 @@ msgstr ""
 msgid "Allocated line total"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:353
+#: src/Admin/Product_Data/Product_Data_Panel.php:351
 msgid "Allow duplicate products"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:442
+#: src/Admin/Product_Data/Product_Data_Panel.php:440
 msgid "Also use WooCommerce stock on this kit product (optional)."
 msgstr ""
 
@@ -114,7 +114,7 @@ msgstr ""
 msgid "An offer name is required to publish."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:800
+#: src/Bundles/Cart/Cart_Hooks.php:811
 msgid "An unavailable offer was removed from your cart."
 msgstr ""
 
@@ -134,7 +134,7 @@ msgstr ""
 msgid "Automatic placement"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:383
+#: src/Admin/Product_Data/Product_Data_Panel.php:381
 msgid "Before add to cart"
 msgstr ""
 
@@ -142,19 +142,19 @@ msgstr ""
 msgid "Below the product summary"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:308
+#: src/Admin/Product_Data/Product_Data_Panel.php:306
 msgid "Blocks saving if fewer than this many items are configured below."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:323
+#: src/Admin/Product_Data/Product_Data_Panel.php:321
 msgid "Blocks saving if more than this many items are configured below."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:345
+#: src/Admin/Product_Data/Product_Data_Panel.php:343
 msgid "Blocks saving if the items' combined price is above this amount."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:334
+#: src/Admin/Product_Data/Product_Data_Panel.php:332
 msgid "Blocks saving if the items' combined price is below this amount."
 msgstr ""
 
@@ -169,7 +169,7 @@ msgstr ""
 msgid "Bundle"
 msgstr ""
 
-#: src/Storefront/Renderer.php:490
+#: src/Storefront/Renderer.php:493
 msgid "Bundle & save"
 msgstr ""
 
@@ -177,7 +177,7 @@ msgstr ""
 msgid "Bundle & Save"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1040
+#: src/Bundles/Cart/Cart_Hooks.php:1051
 msgid "Bundle cart validation failed."
 msgstr ""
 
@@ -185,7 +185,7 @@ msgstr ""
 msgid "Bundle component"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:555
+#: src/Admin/Product_Data/Product_Data_Panel.php:553
 msgid "Bundle configuration failed validation."
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Bundle instance"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:450
+#: src/Admin/Product_Data/Product_Data_Panel.php:448
 #: src/Core/Assets.php:311
 msgid "Bundle items"
 msgstr ""
@@ -211,7 +211,7 @@ msgstr ""
 msgid "Bundle line role: parent or child."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:774
+#: src/Admin/Analytics/Free_Analytics.php:775
 msgid "Bundle orders"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Bundle parent product ID."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1056
+#: src/Bundles/Cart/Cart_Hooks.php:1067
 msgid "Bundle pricing produced a negative line total."
 msgstr ""
 
@@ -247,11 +247,11 @@ msgstr ""
 msgid "Bundle total"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:207
+#: src/Admin/Product_Data/Product_Data_Panel.php:205
 msgid "Bundle type"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:371
+#: src/Admin/Product_Data/Product_Data_Panel.php:369
 msgid "Cards"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Cart key of the parent line (children only)."
 msgstr ""
 
-#: src/Storefront/Renderer.php:452
+#: src/Storefront/Renderer.php:454
 #: templates/bundle/offers-stack.php:30
 msgid "Choose how you want to buy"
 msgstr ""
@@ -289,7 +289,7 @@ msgstr ""
 msgid "Component ID"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:227
+#: src/Admin/Product_Data/Product_Data_Panel.php:225
 msgid "Component sum"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "Could not save the offer."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:744
+#: src/Admin/Analytics/Free_Analytics.php:745
 msgid "Create an offer"
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr ""
 msgid "Create your first bundle"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:741
+#: src/Admin/Analytics/Free_Analytics.php:742
 msgid "Create your first offer to start tracking orders, revenue, and add-to-carts right here."
 msgstr ""
 
@@ -365,7 +365,7 @@ msgstr ""
 msgid "Customer can adjust qty"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:861
+#: src/Admin/Analytics/Free_Analytics.php:862
 msgid "Daily bundle revenue for the last 7 days"
 msgstr ""
 
@@ -373,7 +373,7 @@ msgstr ""
 msgid "Data"
 msgstr ""
 
-#: templates/bundle/item.php:263
+#: templates/bundle/item.php:251
 msgid "Decrease quantity"
 msgstr ""
 
@@ -389,7 +389,7 @@ msgstr ""
 msgid "Delete OfferKit data on uninstall"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:682
+#: src/Admin/Analytics/Free_Analytics.php:683
 msgid "Deleted bundle (#%d)"
 msgstr ""
 
@@ -406,11 +406,11 @@ msgstr ""
 msgid "Discount amount for this bundle line."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:253
+#: src/Admin/Product_Data/Product_Data_Panel.php:251
 msgid "Discount type"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:268
+#: src/Admin/Product_Data/Product_Data_Panel.php:266
 msgid "Discount value"
 msgstr ""
 
@@ -422,7 +422,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:362
+#: src/Admin/Product_Data/Product_Data_Panel.php:360
 msgid "Display"
 msgstr ""
 
@@ -442,7 +442,7 @@ msgstr ""
 msgid "Edit offer"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:189
+#: src/Admin/Product_Data/Product_Data_Panel.php:187
 msgid "Enable OfferKit"
 msgstr ""
 
@@ -451,7 +451,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:283
+#: src/Admin/Product_Data/Product_Data_Panel.php:281
 msgid "Excluding tax"
 msgstr ""
 
@@ -467,7 +467,7 @@ msgstr ""
 msgid "Export started."
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:187
+#: src/Freemius/Upgrade_Page.php:201
 msgid "Feature"
 msgstr ""
 
@@ -476,26 +476,26 @@ msgstr ""
 msgid "Finish configuring this offer before making it live."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:715
-#: src/Admin/Product_Data/Product_Data_Panel.php:733
-#: src/Admin/Product_Data/Product_Data_Panel.php:897
+#: src/Admin/Product_Data/Product_Data_Panel.php:713
+#: src/Admin/Product_Data/Product_Data_Panel.php:731
+#: src/Admin/Product_Data/Product_Data_Panel.php:895
 msgid "Fixed"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:257
+#: src/Admin/Product_Data/Product_Data_Panel.php:255
 msgid "Fixed amount"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:230
+#: src/Admin/Product_Data/Product_Data_Panel.php:228
 msgid "Fixed discount"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:228
-#: src/Admin/Product_Data/Product_Data_Panel.php:242
+#: src/Admin/Product_Data/Product_Data_Panel.php:226
+#: src/Admin/Product_Data/Product_Data_Panel.php:240
 msgid "Fixed price"
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:188
+#: src/Freemius/Upgrade_Page.php:202
 msgid "Free"
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 msgid "Hide items"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:234
+#: src/Admin/Product_Data/Product_Data_Panel.php:232
 msgid "How the kit price is calculated. Component sum adds up item prices; the others apply a price or discount on top."
 msgstr ""
 
@@ -559,7 +559,7 @@ msgstr ""
 msgid "In OfferKit Pro, an administrator may explicitly configure and enable a purchase webhook to an HTTPS endpoint they control. When enabled, the webhook receives an event name, bundle product ID, WooCommerce order ID, purchase quantity, revenue, and discount amount. No webhook is contacted by default."
 msgstr ""
 
-#: src/Storefront/Renderer.php:792
+#: src/Storefront/Renderer.php:795
 msgid "In stock"
 msgstr ""
 
@@ -567,7 +567,7 @@ msgstr ""
 msgid "In the product summary (after price)"
 msgstr ""
 
-#: templates/bundle/item.php:126
+#: templates/bundle/item.php:120
 msgid "Include %s"
 msgstr ""
 
@@ -575,19 +575,19 @@ msgstr ""
 msgid "Includes:"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:282
+#: src/Admin/Product_Data/Product_Data_Panel.php:280
 msgid "Including tax"
 msgstr ""
 
-#: templates/bundle/item.php:285
+#: templates/bundle/item.php:273
 msgid "Increase quantity"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:281
+#: src/Admin/Product_Data/Product_Data_Panel.php:279
 msgid "Inherit"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:286
+#: src/Admin/Product_Data/Product_Data_Panel.php:284
 msgid "Inherit uses your shop-wide tax setting. Including/Excluding tax overrides it for this kit\\"
 msgstr ""
 
@@ -595,11 +595,11 @@ msgstr ""
 msgid "Inject offers into product pages automatically"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1048
+#: src/Bundles/Cart/Cart_Hooks.php:1059
 msgid "Insufficient stock for this bundle."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:989
+#: src/Bundles/Cart/Cart_Hooks.php:1000
 msgid "Invalid bundle configuration."
 msgstr ""
 
@@ -611,12 +611,12 @@ msgstr ""
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:287
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:390
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:620
-#: src/Admin/Product_Data/Product_Data_Panel.php:491
+#: src/Admin/Product_Data/Product_Data_Panel.php:489
 #: src/Admin/Settings/Settings_Page.php:129
 msgid "Invalid security token. Reload the page and try again."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:425
+#: src/Admin/Product_Data/Product_Data_Panel.php:423
 msgid "Inventory"
 msgstr ""
 
@@ -628,7 +628,7 @@ msgstr ""
 msgid "Item discount"
 msgstr ""
 
-#: templates/bundle/item.php:220
+#: templates/bundle/item.php:214
 msgid "Item price"
 msgstr ""
 
@@ -648,19 +648,19 @@ msgstr ""
 msgid "JSON only"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:955
+#: src/Admin/Analytics/Free_Analytics.php:956
 msgid "Last 30 days — add to carts"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:951
+#: src/Admin/Analytics/Free_Analytics.php:952
 msgid "Last 30 days — orders"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:959
+#: src/Admin/Analytics/Free_Analytics.php:960
 msgid "Last 30 days — revenue"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:369
+#: src/Admin/Product_Data/Product_Data_Panel.php:367
 msgid "Layout"
 msgstr ""
 
@@ -668,7 +668,7 @@ msgstr ""
 msgid "Leave this off to keep bundle configurations: uninstalling changes bundle products to drafts so you can review and republish them after reinstalling. When enabled, uninstalling permanently deletes all OfferKit settings, analytics, and bundle configurations, and moves the bundle product shells to Trash. This cannot be undone."
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:204
+#: src/Freemius/Upgrade_Page.php:218
 msgid "Licensing and checkout are handled by Freemius. The WordPress.org package does not include Pro implementation code."
 msgstr ""
 
@@ -676,15 +676,15 @@ msgstr ""
 msgid "Licensing, billing, upgrade checkout, premium updates, and optional usage opt-in are provided by Freemius, an external service. When you opt in or purchase Pro, Freemius may process account and licence information according to their terms and privacy policy."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:751
+#: src/Admin/Analytics/Free_Analytics.php:752
 msgid "Lifetime bundle revenue"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:929
+#: src/Admin/Analytics/Free_Analytics.php:930
 msgid "Lightweight local counters for bundle orders. Advanced analytics are available in OfferKit Pro."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:372
+#: src/Admin/Product_Data/Product_Data_Panel.php:370
 msgid "List"
 msgstr ""
 
@@ -693,7 +693,7 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:441
+#: src/Admin/Product_Data/Product_Data_Panel.php:439
 msgid "Manage bundle-level stock"
 msgstr ""
 
@@ -705,15 +705,15 @@ msgstr ""
 msgid "Max results."
 msgstr ""
 
-#: templates/bundle/summary.php:103
+#: templates/bundle/summary.php:97
 msgid "Maximum available: %d"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:316
+#: src/Admin/Product_Data/Product_Data_Panel.php:314
 msgid "Maximum items"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:342
+#: src/Admin/Product_Data/Product_Data_Panel.php:340
 msgid "Maximum subtotal"
 msgstr ""
 
@@ -721,11 +721,11 @@ msgstr ""
 msgid "Min"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:301
+#: src/Admin/Product_Data/Product_Data_Panel.php:299
 msgid "Minimum items"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:331
+#: src/Admin/Product_Data/Product_Data_Panel.php:329
 msgid "Minimum subtotal"
 msgstr ""
 
@@ -749,11 +749,11 @@ msgstr ""
 msgid "No bundle items yet. Search for a product to add."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:967
+#: src/Admin/Analytics/Free_Analytics.php:968
 msgid "No bundle sales recorded yet."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:738
+#: src/Admin/Analytics/Free_Analytics.php:739
 msgid "No bundle sales yet"
 msgstr ""
 
@@ -765,7 +765,7 @@ msgstr ""
 msgid "No products found."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:255
+#: src/Admin/Product_Data/Product_Data_Panel.php:253
 msgid "None"
 msgstr ""
 
@@ -815,11 +815,11 @@ msgstr ""
 msgid "OfferKit"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:226
+#: src/Admin/Analytics/Free_Analytics.php:227
 msgid "OfferKit — Bundle sales"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:927
+#: src/Admin/Analytics/Free_Analytics.php:928
 msgid "OfferKit Analytics"
 msgstr ""
 
@@ -839,7 +839,7 @@ msgstr ""
 msgid "OfferKit Tools"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:812
+#: src/Admin/Product_Data/Product_Data_Panel.php:810
 msgid "OfferKit:"
 msgstr ""
 
@@ -847,19 +847,19 @@ msgstr ""
 msgid "OfferKit: this refund returned no money. Bundle components are recorded at 0.00 because the bundle line carries the full amount — refund against the bundle line itself to return funds to the customer. Stock was still adjusted."
 msgstr ""
 
-#: src/Storefront/Renderer.php:787
+#: src/Storefront/Renderer.php:790
 msgid "On backorder"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:845
+#: src/Bundles/Cart/Cart_Hooks.php:856
 msgid "One of the bundles in your cart is no longer available as configured. Please remove it and add it again."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:210
+#: src/Admin/Product_Data/Product_Data_Panel.php:208
 msgid "Only bundle types registered by installed extensions are available."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:260
+#: src/Admin/Product_Data/Product_Data_Panel.php:258
 msgid "Only used by the Percentage discount and Fixed discount pricing methods above."
 msgstr ""
 
@@ -875,7 +875,7 @@ msgstr ""
 msgid "Open the first offer by default"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:174
+#: src/Admin/Product_Data/Product_Data_Panel.php:172
 msgid "Open wizard"
 msgstr ""
 
@@ -883,15 +883,15 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
-#: src/Storefront/Renderer.php:660
+#: src/Storefront/Renderer.php:663
 #: templates/bundle/item.php:49
 msgid "Options"
 msgstr ""
 
 #: src/Core/Assets.php:336
-#: src/Storefront/Renderer.php:790
-#: src/Storefront/Renderer.php:830
-#: templates/bundle/item.php:164
+#: src/Storefront/Renderer.php:793
+#: src/Storefront/Renderer.php:833
+#: templates/bundle/item.php:158
 msgid "Out of stock"
 msgstr ""
 
@@ -907,27 +907,27 @@ msgstr ""
 msgid "Parent"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:802
+#: src/Admin/Analytics/Free_Analytics.php:803
 msgid "Peak %s"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:231
+#: src/Admin/Product_Data/Product_Data_Panel.php:229
 msgid "Per-item discount"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:256
+#: src/Admin/Product_Data/Product_Data_Panel.php:254
 msgid "Percentage"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:229
+#: src/Admin/Product_Data/Product_Data_Panel.php:227
 msgid "Percentage discount"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:271
+#: src/Admin/Product_Data/Product_Data_Panel.php:269
 msgid "Percentage or fixed amount depending on discount type."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:354
+#: src/Admin/Product_Data/Product_Data_Panel.php:352
 msgid "Permit the same product/variation more than once in the kit."
 msgstr ""
 
@@ -935,7 +935,7 @@ msgstr ""
 msgid "PHP"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:381
+#: src/Admin/Product_Data/Product_Data_Panel.php:379
 msgid "Position"
 msgstr ""
 
@@ -943,23 +943,23 @@ msgstr ""
 msgid "Pre-discount line subtotal for this bundle line."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:173
+#: src/Admin/Product_Data/Product_Data_Panel.php:171
 msgid "Prefer the Create offer wizard? %s — this panel is an Advanced optional path."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:218
+#: src/Admin/Product_Data/Product_Data_Panel.php:216
 msgid "Pricing"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:225
+#: src/Admin/Product_Data/Product_Data_Panel.php:223
 msgid "Pricing method"
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:189
+#: src/Freemius/Upgrade_Page.php:203
 msgid "Pro"
 msgstr ""
 
-#: src/Storefront/Renderer.php:827
+#: src/Storefront/Renderer.php:830
 msgid "Product"
 msgstr ""
 
@@ -998,7 +998,7 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
-#: templates/bundle/item.php:256
+#: templates/bundle/item.php:244
 msgid "Quantity"
 msgstr ""
 
@@ -1010,7 +1010,7 @@ msgstr ""
 msgid "Required"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:790
+#: src/Admin/Analytics/Free_Analytics.php:791
 msgid "Revenue — last 7 days"
 msgstr ""
 
@@ -1018,7 +1018,7 @@ msgstr ""
 msgid "Reward shoppers when they buy more of the same product."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:294
+#: src/Admin/Product_Data/Product_Data_Panel.php:292
 msgid "Rules summary"
 msgstr ""
 
@@ -1026,7 +1026,7 @@ msgstr ""
 msgid "Run conditional product-page campaigns with targeting rules."
 msgstr ""
 
-#: templates/bundle/item.php:243
+#: templates/bundle/item.php:231
 #: templates/bundle/summary.php:66
 msgid "Save %d%%"
 msgstr ""
@@ -1044,7 +1044,7 @@ msgstr ""
 msgid "Save settings"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:453
+#: src/Admin/Product_Data/Product_Data_Panel.php:451
 msgid "Search and configure kit components below. Items sync when you save the product, or via Save items in the builder."
 msgstr ""
 
@@ -1105,11 +1105,11 @@ msgstr ""
 msgid "Show all matching offers"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:409
+#: src/Admin/Product_Data/Product_Data_Panel.php:407
 msgid "Show descriptions"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:393
+#: src/Admin/Product_Data/Product_Data_Panel.php:391
 msgid "Show images"
 msgstr ""
 
@@ -1117,11 +1117,11 @@ msgstr ""
 msgid "Show only the first matching offer"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:401
+#: src/Admin/Product_Data/Product_Data_Panel.php:399
 msgid "Show prices"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:417
+#: src/Admin/Product_Data/Product_Data_Panel.php:415
 msgid "Show savings"
 msgstr ""
 
@@ -1136,14 +1136,14 @@ msgstr ""
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:138
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:305
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:787
-#: src/Admin/Product_Data/Product_Data_Panel.php:500
+#: src/Admin/Product_Data/Product_Data_Panel.php:498
 #: src/REST/Bundle_Controller.php:142
 msgid "Sorry, you are not allowed to edit products."
 msgstr ""
 
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:145
 #: src/Admin/Offers/Offer_Wizard_Ajax.php:796
-#: src/Admin/Product_Data/Product_Data_Panel.php:519
+#: src/Admin/Product_Data/Product_Data_Panel.php:517
 #: src/REST/Bundle_Controller.php:162
 msgid "Sorry, you are not allowed to edit this product."
 msgstr ""
@@ -1164,7 +1164,7 @@ msgstr ""
 msgid "Sorry, you are not allowed to view this bundle."
 msgstr ""
 
-#: src/Storefront/Renderer.php:494
+#: src/Storefront/Renderer.php:497
 msgid "Special offer"
 msgstr ""
 
@@ -1192,7 +1192,7 @@ msgstr ""
 msgid "Target product ID"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:279
+#: src/Admin/Product_Data/Product_Data_Panel.php:277
 msgid "Tax display"
 msgstr ""
 
@@ -1200,27 +1200,27 @@ msgstr ""
 msgid "Text colour"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1211
+#: src/Bundles/Cart/Cart_Hooks.php:1222
 msgid "The complete offer could not be added. Your cart was left unchanged; please refresh and try again."
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:175
-msgid "The free plugin covers product bundles, the offer wizard, and storefront styling. Pro unlocks volume discounts, analytics, scheduling, shortcodes, and advanced offer types. There is no trial — purchase unlocks Pro when you are ready."
+#: src/Freemius/Upgrade_Page.php:186
+msgid "The free plugin covers product bundles, the offer wizard, and storefront styling. Pro unlocks volume discounts, analytics, scheduling, shortcodes, and advanced offer types. The free plugin has no time limit."
 msgstr ""
 
 #: src/Bundles/Cart/Cart_Service.php:198
 msgid "This bundle in your cart is out of date. Please remove it and add it again."
 msgstr ""
 
-#: src/Storefront/Renderer.php:337
+#: src/Storefront/Renderer.php:339
 msgid "This bundle is currently unavailable."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1063
+#: src/Bundles/Cart/Cart_Hooks.php:1074
 msgid "This bundle is misconfigured and cannot be added to the cart. Please contact the store."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:981
+#: src/Bundles/Cart/Cart_Hooks.php:992
 #: src/REST/Price_Preview_Controller.php:255
 msgid "This bundle is not configured."
 msgstr ""
@@ -1233,7 +1233,7 @@ msgstr ""
 msgid "This bundle selection is invalid."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1013
+#: src/Bundles/Cart/Cart_Hooks.php:1024
 msgid "This bundle selection is invalid. Refresh the page and try again."
 msgstr ""
 
@@ -1241,11 +1241,11 @@ msgstr ""
 msgid "This line carries the full bundle amount; the component lines are 0.00. Refund against this line to return money to the customer."
 msgstr ""
 
-#: src/Storefront/Renderer.php:849
+#: src/Storefront/Renderer.php:852
 msgid "This offer is unavailable because some products are not in stock."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:996
+#: src/Bundles/Cart/Cart_Hooks.php:1007
 msgid "This offer type is not available."
 msgstr ""
 
@@ -1268,27 +1268,31 @@ msgstr ""
 msgid "Too many price requests. Please slow down and try again shortly."
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:965
+#: src/Admin/Analytics/Free_Analytics.php:966
 msgid "Top five bundles"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:935
+#: src/Admin/Analytics/Free_Analytics.php:936
 msgid "Total bundle orders"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:939
+#: src/Admin/Analytics/Free_Analytics.php:940
 msgid "Total bundle revenue"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:432
+#: src/Admin/Product_Data/Product_Data_Panel.php:430
 msgid "Track component stock"
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:190
+#: src/Freemius/Upgrade_Page.php:191
+msgid "Try Pro free for 7 days"
+msgstr ""
+
+#: src/Admin/Product_Data/Product_Data_Panel.php:188
 msgid "Turn OfferKit configuration on for this kit product."
 msgstr ""
 
-#: templates/bundle/summary.php:137
+#: templates/bundle/summary.php:131
 msgid "Unavailable"
 msgstr ""
 
@@ -1300,7 +1304,7 @@ msgstr ""
 msgid "Uninstall"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:943
+#: src/Admin/Analytics/Free_Analytics.php:944
 msgid "Units sold"
 msgstr ""
 
@@ -1313,7 +1317,7 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:663
+#: src/Admin/Analytics/Free_Analytics.php:664
 msgid "Unknown bundle"
 msgstr ""
 
@@ -1325,7 +1329,7 @@ msgstr ""
 msgid "Untitled offer"
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1225
+#: src/Bundles/Cart/Cart_Hooks.php:1236
 msgid "Updated the offer in your cart."
 msgstr ""
 
@@ -1333,7 +1337,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:173
+#: src/Freemius/Upgrade_Page.php:184
 msgid "Upgrade to OfferKit Pro"
 msgstr ""
 
@@ -1341,11 +1345,11 @@ msgstr ""
 msgid "Use the Create offer wizard to build your first kit in a few steps."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:245
+#: src/Admin/Product_Data/Product_Data_Panel.php:243
 msgid "Used when pricing method is Fixed price."
 msgstr ""
 
-#: src/Admin/Product_Data/Product_Data_Panel.php:433
+#: src/Admin/Product_Data/Product_Data_Panel.php:431
 msgid "Validate availability using child product inventory."
 msgstr ""
 
@@ -1357,7 +1361,7 @@ msgstr ""
 msgid "Variation"
 msgstr ""
 
-#: src/Storefront/Renderer.php:707
+#: src/Storefront/Renderer.php:710
 msgid "Variation #%d"
 msgstr ""
 
@@ -1365,11 +1369,11 @@ msgstr ""
 msgid "Variation options"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:814
+#: src/Admin/Analytics/Free_Analytics.php:815
 msgid "View full analytics"
 msgstr ""
 
-#: src/Freemius/Upgrade_Page.php:180
+#: src/Freemius/Upgrade_Page.php:194
 msgid "View Pro pricing / checkout"
 msgstr ""
 
@@ -1413,7 +1417,7 @@ msgstr ""
 msgid "WordPress"
 msgstr ""
 
-#: templates/bundle/item.php:111
+#: templates/bundle/item.php:105
 msgid "x%d"
 msgstr ""
 
@@ -1436,11 +1440,11 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/Analytics/Free_Analytics.php:921
+#: src/Admin/Analytics/Free_Analytics.php:922
 #: src/Admin/Dashboard/Dashboard_Page.php:26
 #: src/Admin/Diagnostics/Diagnostics_Page.php:93
 #: src/Admin/Settings/Settings_Page.php:466
-#: src/Freemius/Upgrade_Page.php:166
+#: src/Freemius/Upgrade_Page.php:176
 msgid "You do not have permission to access this page."
 msgstr ""
 
@@ -1448,7 +1452,7 @@ msgstr ""
 msgid "You do not have permission to dismiss this notice."
 msgstr ""
 
-#: src/Admin/Import_Export/Json_Import_Export.php:199
+#: src/Admin/Import_Export/Json_Import_Export.php:206
 msgid "You do not have permission to edit this product."
 msgstr ""
 
@@ -1456,11 +1460,11 @@ msgstr ""
 msgid "You do not have permission to export bundles."
 msgstr ""
 
-#: src/Admin/Import_Export/Json_Import_Export.php:188
+#: src/Admin/Import_Export/Json_Import_Export.php:195
 msgid "You do not have permission to import bundles."
 msgstr ""
 
-#: src/Bundles/Cart/Cart_Hooks.php:1440
+#: src/Bundles/Cart/Cart_Hooks.php:1451
 msgid "You save"
 msgstr ""
 

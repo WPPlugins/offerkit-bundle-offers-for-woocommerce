@@ -113,6 +113,16 @@ final class Upgrade_Page {
 		);
 	}
 
+	/** Link to the separate Pro download for eligible stores. */
+	public static function trial_url() {
+		$fs = function_exists( 'offerkit_fs' ) ? offerkit_fs() : null;
+		if ( ! is_object( $fs ) || ! method_exists( $fs, 'has_trial_plan' ) ) {
+			return '';
+		}
+
+		return $fs->has_trial_plan() && ! $fs->is_trial_utilized() && ! $fs->is_trial() && ! $fs->can_use_premium_code() ? $fs->get_trial_url() : '';
+	}
+
 	/**
 	 * Best-effort Freemius checkout / upgrade URL (no secrets).
 	 *
@@ -167,15 +177,19 @@ final class Upgrade_Page {
 		}
 
 		$checkout = self::checkout_url();
+		$trial    = self::trial_url();
 		$rows     = self::comparison_rows();
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Upgrade to OfferKit Pro', 'offerkit-bundle-offers-for-woocommerce' ); ?></h1>
 			<p>
-				<?php esc_html_e( 'The free plugin covers product bundles, the offer wizard, and storefront styling. Pro unlocks volume discounts, analytics, scheduling, shortcodes, and advanced offer types. There is no trial — purchase unlocks Pro when you are ready.', 'offerkit-bundle-offers-for-woocommerce' ); ?>
+				<?php esc_html_e( 'The free plugin covers product bundles, the offer wizard, and storefront styling. Pro unlocks volume discounts, analytics, scheduling, shortcodes, and advanced offer types. The free plugin has no time limit.', 'offerkit-bundle-offers-for-woocommerce' ); ?>
 			</p>
 
 			<p>
+				<?php if ( $trial ) : ?>
+					<a class="button" href="<?php echo esc_url( $trial ); ?>"><?php esc_html_e( 'Try Pro free for 7 days', 'offerkit-bundle-offers-for-woocommerce' ); ?></a>
+				<?php endif; ?>
 				<a class="button button-primary" href="<?php echo esc_url( $checkout ); ?>">
 					<?php esc_html_e( 'View Pro pricing / checkout', 'offerkit-bundle-offers-for-woocommerce' ); ?>
 				</a>

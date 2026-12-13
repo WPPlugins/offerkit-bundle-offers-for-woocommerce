@@ -26,7 +26,7 @@ function Cell( { value } ) {
 }
 
 export default function UpgradePanel() {
-	const { upgradeRows, checkoutUrl } = getOffersAdminConfig();
+	const { upgradeRows, checkoutUrl, trialUrl } = getOffersAdminConfig();
 	const rows = upgradeRows || [];
 
 	return (
@@ -40,6 +40,9 @@ export default function UpgradePanel() {
 						scheduling, shortcodes, complementary product offers,
 						gifts, and campaigns.
 					</p>
+					{ trialUrl && (
+						<a href={ trialUrl }>Try Pro free for 7 days</a>
+					) }
 				</div>
 				{ checkoutUrl && (
 					<Button

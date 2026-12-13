@@ -43,6 +43,10 @@ if ( !function_exists( 'offerkit_fs' ) ) {
                     'premium_suffix'   => 'Pro',
                     'has_addons'       => false,
                     'has_paid_plans'   => true,
+                    'trial'            => array(
+                        'days'               => 7,
+                        'is_require_payment' => false,
+                    ),
                     'is_org_compliant' => true,
                     'menu'             => array(
                         'slug'       => 'offerkit',
